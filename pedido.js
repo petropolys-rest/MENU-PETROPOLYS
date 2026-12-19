@@ -318,7 +318,7 @@
     renderBadges();
   }
 
-  function selectTab(id, focus = false) {
+  function selectTab(id, focus = false, scroll = true) {
     activeCat = id;
     tabsEl.querySelectorAll(".menu-tab").forEach((tab) => {
       const selected = tab.dataset.cat === id;
@@ -326,7 +326,7 @@
       tab.tabIndex = selected ? 0 : -1;
       if (selected) {
         if (focus) tab.focus();
-        tab.scrollIntoView({ block: "nearest", inline: "center", behavior: motion ? "smooth" : "auto" });
+        if (scroll) tab.scrollIntoView({ block: "nearest", inline: "center", behavior: motion ? "smooth" : "auto" });
       }
     });
     movePill();
@@ -686,7 +686,7 @@
   // --- Inicio ---
   restoreForm();
   syncForm();
-  selectTab(activeCat);
+  selectTab(activeCat, false, false);
   renderCart();
   // Permite abrir una categoría desde enlaces como <a data-menu-cat="bebidas">.
   document.querySelectorAll("[data-menu-cat]").forEach((link) =>
