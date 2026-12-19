@@ -38,7 +38,7 @@
     </script>
     <link
       as="image"
-      href="assets/portada-video-poster.webp"
+      href="assets/portada-foto.webp"
       rel="preload"
       type="image/webp"
     />
@@ -121,33 +121,15 @@
     <main class="main-content">
       <section class="hero" id="inicio">
         <div class="hero-media">
-          <video
-            aria-label="Fachada de Café Petropolys junto a la terminal de ADO en el centro de Mérida"
-            autoplay
+          <img
+            alt="Fachada de Café Petropolys junto a la terminal de ADO en el centro de Mérida"
             class="hero-video"
-            disablepictureinpicture
-            disableremoteplayback
-            height="1080"
-            loop
-            muted
-            playsinline
-            poster="assets/portada-video-poster.webp"
-            preload="auto"
-            width="1920"
-          >
-            <source
-              media="(max-width: 600px)"
-              src="assets/portada-video-movil.webm"
-              type="video/webm"
-            />
-            <source
-              media="(max-width: 600px)"
-              src="assets/portada-video-movil.mp4"
-              type="video/mp4"
-            />
-            <source src="assets/portada-video.webm" type="video/webm" />
-            <source src="assets/portada-video.mp4" type="video/mp4" />
-          </video>
+            decoding="async"
+            fetchpriority="high"
+            height="766"
+            src="assets/portada-foto.webp"
+            width="1600"
+          />
         </div>
         <div class="hero-overlay"></div>
         <div class="shell hero-grid">

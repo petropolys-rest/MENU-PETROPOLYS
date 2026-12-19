@@ -450,7 +450,7 @@ lightbox.addEventListener("keydown", (event) => {
   const root = document.documentElement;
   const reduceMotion = matchMedia("(prefers-reduced-motion: reduce)");
   const hero = document.querySelector(".hero");
-  const video = document.querySelector(".hero-video");
+  const video = document.querySelector("video.hero-video");
   const motion = root.classList.contains("motion");
   const hasIO = "IntersectionObserver" in window;
 

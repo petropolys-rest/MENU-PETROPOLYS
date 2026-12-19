@@ -267,7 +267,7 @@ section[id] {
 }
 .hero-media {
   overflow: hidden;
-  background: var(--wine) url("assets/portada-video-poster.webp") center 52% /
+  background: var(--wine) url("assets/portada-foto.webp") center 52% /
     cover no-repeat;
 }
 .hero-video {

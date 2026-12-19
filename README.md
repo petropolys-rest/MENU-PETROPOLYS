@@ -95,3 +95,4 @@ Nosotros incluye las cuatro fotos del interior compartidas el 5 de octubre, con 
 - El carrito guarda el pedido en el navegador del cliente, permite cambiar cantidades y pide nombre, forma de entrega (recoger o domicilio con dirección), forma de pago y notas.
 - “Enviar pedido por WhatsApp” abre WhatsApp con el pedido ya escrito y lo dirige al turno disponible según la hora de Mérida (día: 999 224 9678, noche: 999 546 3816). El cliente solo toca enviar.
 - Animaciones: pestañas con indicador deslizante, tarjetas que entran escalonadas, punto naranja que vuela al carrito, contador que rebota y cajón lateral. Con “Reducir movimiento” todo funciona sin animaciones.
+- La portada ahora usa una foto fija de la fachada (`assets/portada-foto.webp`) en lugar del video. Los archivos del video siguen en `assets/` por si se quiere volver a usarlo.
