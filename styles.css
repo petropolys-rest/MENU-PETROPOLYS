@@ -4439,7 +4439,7 @@ html:not(.motion) .menu-tabs__pill {
 .hero-actions .btn-primary:hover {
   background-color: var(--orange);
   background-size: 100% 100%;
-  transform: translateY(-3px);
+  transform: translate(var(--mx, 0px), var(--my, 0px)) translateY(-3px);
   box-shadow: 0 12px 26px -10px #ffb30099;
 }
 .hero-actions .btn-secondary {
@@ -4453,9 +4453,29 @@ html:not(.motion) .menu-tabs__pill {
   background-size: 100% 100%;
   color: var(--ink);
   border-color: var(--cream);
-  transform: translateY(-3px);
+  transform: translate(var(--mx, 0px), var(--my, 0px)) translateY(-3px);
   box-shadow: 0 12px 26px -10px #00000099;
 }
 .hero-actions .btn:active {
   transform: translateY(-1px) scale(0.98);
+}
+
+/* Flecha que aparece en el botón (dentro del relleno, sin cambiar su tamaño) */
+.hero-actions .btn::before {
+  content: "→";
+  position: absolute;
+  right: 6px;
+  top: 50%;
+  font-size: 15px;
+  line-height: 1;
+  opacity: 0;
+  translate: -8px -50%;
+  transition:
+    opacity 0.35s,
+    translate 0.45s var(--ease-out);
+  pointer-events: none;
+}
+.hero-actions .btn:hover::before {
+  opacity: 1;
+  translate: 0 -50%;
 }
