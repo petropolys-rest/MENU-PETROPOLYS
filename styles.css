@@ -4420,3 +4420,42 @@ html:not(.motion) .menu-tabs__pill {
   25% { opacity: var(--o, 0.3); }
   100% { opacity: 0; transform: translate(var(--dx, 60px), -62vh) scale(1.7); }
 }
+
+/* ---------- Botones de la portada: relleno que barre + elevación suave ---------- */
+.hero-actions .btn {
+  transition:
+    background-size 0.55s var(--ease-out),
+    color 0.35s,
+    transform 0.45s var(--ease-out),
+    box-shadow 0.45s var(--ease-out),
+    border-color 0.35s;
+}
+.hero-actions .btn-primary {
+  background-image: linear-gradient(var(--yellow), var(--yellow));
+  background-repeat: no-repeat;
+  background-position: left center;
+  background-size: 0% 100%;
+}
+.hero-actions .btn-primary:hover {
+  background-color: var(--orange);
+  background-size: 100% 100%;
+  transform: translateY(-3px);
+  box-shadow: 0 12px 26px -10px #ffb30099;
+}
+.hero-actions .btn-secondary {
+  background-image: linear-gradient(var(--cream), var(--cream));
+  background-repeat: no-repeat;
+  background-position: left center;
+  background-size: 0% 100%;
+}
+.hero-actions .btn-secondary:hover {
+  background-color: #fff9ef09;
+  background-size: 100% 100%;
+  color: var(--ink);
+  border-color: var(--cream);
+  transform: translateY(-3px);
+  box-shadow: 0 12px 26px -10px #00000099;
+}
+.hero-actions .btn:active {
+  transform: translateY(-1px) scale(0.98);
+}
