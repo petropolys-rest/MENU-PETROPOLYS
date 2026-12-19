@@ -4390,3 +4390,33 @@ html:not(.motion) .menu-tabs__pill {
     font-size: 16px;
   }
 }
+
+/* ---------- Viento de bienvenida (ver viento.js) ---------- */
+.viento,
+.vapor {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+.viento {
+  z-index: 55; /* sobre el encabezado (30) y los botones; bajo la barra de progreso (60) y los avisos */
+}
+.vapor {
+  z-index: 54;
+  overflow: hidden;
+}
+.vapor i {
+  position: absolute;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(255, 249, 239, 0.55), rgba(255, 249, 239, 0) 66%);
+  opacity: 0;
+  will-change: transform, opacity;
+  animation: pt-vapor var(--t, 5s) ease-out var(--w, 0.6s) both;
+}
+@keyframes pt-vapor {
+  0% { opacity: 0; transform: translate(0, 0) scale(0.5); }
+  25% { opacity: var(--o, 0.3); }
+  100% { opacity: 0; transform: translate(var(--dx, 60px), -62vh) scale(1.7); }
+}
