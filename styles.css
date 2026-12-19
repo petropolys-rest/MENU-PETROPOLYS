@@ -4479,3 +4479,11 @@ html:not(.motion) .menu-tabs__pill {
   opacity: 1;
   translate: 0 -50%;
 }
+
+/* El imán actúa también cuando el cursor está cerca, sin estar encima */
+.hero-actions .btn {
+  transform: translate(var(--mx, 0px), var(--my, 0px));
+}
+.hero-actions .btn:active {
+  transform: translate(var(--mx, 0px), var(--my, 0px)) scale(0.98);
+}

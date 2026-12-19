@@ -1,22 +1,32 @@
-/* Imán suave en los botones de la portada: el botón se acerca un poco al mouse.
+/* Imán en los botones de la portada: cuando el mouse se acerca (a unos 90 px),
+   el botón se mueve hacia el cursor. Al alejarse, regresa a su lugar.
    Solo con mouse (no en celular) y si el visitante no pidió "reducir movimiento".
    Para quitarlo: borrar este archivo y su <script> en index.html. */
 (function () {
   "use strict";
   if (!window.matchMedia("(hover: hover) and (pointer: fine)").matches) return;
   if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-  var btns = document.querySelectorAll(".hero-actions .btn");
-  btns.forEach(function (b) {
-    b.addEventListener("pointermove", function (e) {
+  var btns = Array.prototype.slice.call(document.querySelectorAll(".hero-actions .btn"));
+  if (!btns.length) return;
+  var RADIO = 90, MAX_X = 14, MAX_Y = 9;
+  function reset(b) {
+    b.style.removeProperty("--mx");
+    b.style.removeProperty("--my");
+  }
+  document.addEventListener("pointermove", function (e) {
+    btns.forEach(function (b) {
       var r = b.getBoundingClientRect();
-      var x = (e.clientX - (r.left + r.width / 2)) / r.width;
-      var y = (e.clientY - (r.top + r.height / 2)) / r.height;
-      b.style.setProperty("--mx", (x * 8).toFixed(1) + "px");
-      b.style.setProperty("--my", (y * 6).toFixed(1) + "px");
-    });
-    b.addEventListener("pointerleave", function () {
-      b.style.removeProperty("--mx");
-      b.style.removeProperty("--my");
+      var cx = r.left + r.width / 2, cy = r.top + r.height / 2;
+      // distancia del cursor al borde del botón (0 si está encima)
+      var dx = Math.max(r.left - e.clientX, 0, e.clientX - r.right);
+      var dy = Math.max(r.top - e.clientY, 0, e.clientY - r.bottom);
+      if (Math.hypot(dx, dy) > RADIO) return reset(b);
+      var nx = Math.max(-1, Math.min(1, (e.clientX - cx) / (r.width / 2 + RADIO / 2)));
+      var ny = Math.max(-1, Math.min(1, (e.clientY - cy) / (r.height / 2 + RADIO / 2)));
+      b.style.setProperty("--mx", (nx * MAX_X).toFixed(1) + "px");
+      b.style.setProperty("--my", (ny * MAX_Y).toFixed(1) + "px");
     });
   });
+  document.addEventListener("pointerleave", function () { btns.forEach(reset); });
+  window.addEventListener("blur", function () { btns.forEach(reset); });
 })();
