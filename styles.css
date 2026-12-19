@@ -4460,24 +4460,33 @@ html:not(.motion) .menu-tabs__pill {
   transform: translateY(-1px) scale(0.98);
 }
 
-/* Flecha que aparece en el botón (dentro del relleno, sin cambiar su tamaño) */
+/* Flecha que aparece en el botón: el botón se ensancha para darle lugar (como en la vista previa) */
 .hero-actions .btn::before {
   content: "→";
-  position: absolute;
-  right: 6px;
-  top: 50%;
-  font-size: 15px;
-  line-height: 1;
+  order: 2;
+  display: inline-block;
+  width: 0;
+  margin-left: 0;
+  overflow: hidden;
+  white-space: nowrap;
   opacity: 0;
-  translate: -8px -50%;
+  transform: translateX(-10px);
   transition:
-    opacity 0.35s,
-    translate 0.45s var(--ease-out);
-  pointer-events: none;
+    width 0.5s var(--ease-out),
+    margin 0.5s var(--ease-out),
+    opacity 0.4s ease,
+    transform 0.5s var(--ease-out);
 }
 .hero-actions .btn:hover::before {
+  width: 1.1em;
+  margin-left: 8px;
   opacity: 1;
-  translate: 0 -50%;
+  transform: none;
+}
+@media (min-width: 901px) {
+  .hero-actions .btn {
+    padding: 14px 26px;
+  }
 }
 
 /* El imán actúa también cuando el cursor está cerca, sin estar encima */
