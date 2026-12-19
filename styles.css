@@ -2766,8 +2766,12 @@ section[id] {
   }
 }
 @keyframes line-up {
-  from {
+  0% {
     transform: translateY(140%) rotate(2.5deg);
+    opacity: 0; /* invisible mientras espera su turno, sin importar el tamaño de pantalla */
+  }
+  1% {
+    opacity: 1;
   }
 }
 @keyframes draw-x {
