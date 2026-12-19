@@ -2767,7 +2767,7 @@ section[id] {
 }
 @keyframes line-up {
   from {
-    transform: translateY(112%) rotate(2.5deg);
+    transform: translateY(140%) rotate(2.5deg);
   }
 }
 @keyframes draw-x {
