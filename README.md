@@ -103,3 +103,8 @@ Nosotros incluye las cuatro fotos del interior compartidas el 5 de octubre, con 
 - Usa `tres.min.js` (biblioteca Three.js reducida), que se descarga aparte sin frenar la página.
 - Con «Reducir movimiento», ahorro de datos o sin 3D, la portada queda normal.
 - Para quitarla: borrar `comida.js`, `tres.min.js` y su `<script>` en `index.html`.
+
+## Pedidos: número disponible en el momento
+
+- La tarjeta del turno que contesta se enciende sola (día 6:00 AM–6:00 PM, noche 6:00 PM–6:00 AM, hora de Mérida), crece y muestra “Disponible ahora” con el botón para ordenar. La otra queda apagada y dice a qué hora vuelve.
+- Debajo, una barra de 24 horas marca la hora actual. Todo se actualiza cada 30 segundos en `setDynamicOrders` (`script.js`).

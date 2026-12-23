@@ -733,8 +733,8 @@
             <p class="eyebrow">PEDIDOS</p>
             <h2>Tu pedido, directo por WhatsApp.</h2>
             <p>
-              De día o de noche, estamos para atenderte. Elige tu turno o usa
-              “Pedir ahora” para contactar al equipo disponible.
+              De día o de noche, estamos para atenderte. El número encendido es el
+              que contesta en este momento.
             </p>
             <div class="order-live">
               <span></span
@@ -743,29 +743,40 @@
               >
             </div>
           </div>
-          <div class="order-options">
-            <article class="order-card" id="orderDay">
-              <span class="shift-status"></span>
-              <small>DÍA · 6:00 AM – 6:00 PM</small>
-              <strong>999 224 9678</strong>
+          <div class="turnos" id="turnos">
+            <article class="turno turno--dia" id="orderDay">
+              <p class="turno-estado"><i aria-hidden="true"></i><span class="shift-status">Turno</span></p>
+              <svg class="turno-icono" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4.2" /><path d="M12 2.5v2.3M12 19.2v2.3M2.5 12h2.3M19.2 12h2.3M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6" /></svg>
+              <h3>Turno de día <small>6:00 AM – 6:00 PM</small></h3>
+              <strong class="turno-numero">999 224 9678</strong>
+              <p class="turno-cuando"></p>
               <a
+                class="turno-boton"
                 href="https://wa.me/529992249678?text=Hola%2C%20quiero%20hacer%20un%20pedido%20en%20Caf%C3%A9%20Petropolys.%20%F0%9F%8D%BD%EF%B8%8F"
                 rel="noopener"
                 target="_blank"
-                >Ordenar ahora →</a
+                ><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M20.5 3.5a11.9 11.9 0 0 0-18.7 14L.2 23.8l6.5-1.7a12 12 0 0 0 17.1-10.9c0-2.9-1.2-5.6-3.3-7.7Zm-8.7 18.3a10 10 0 0 1-5.1-1.4l-.4-.2-3.9 1 1-3.8-.3-.4a10 10 0 1 1 8.7 4.8Zm5.5-7.5c-.3-.1-1.8-.9-2.1-1s-.5-.1-.7.2-.8 1-.9 1.2-.3.2-.6.1a8.2 8.2 0 0 1-4.1-3.6c-.3-.5.3-.5.9-1.6.1-.2 0-.4 0-.6l-1-2.3c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.6.1-.8.4-.3.3-1 1-1 2.4s1 2.8 1.2 3 2.1 3.2 5.1 4.5c1.9.8 2.6.9 3.5.8.6-.1 1.8-.7 2.1-1.4s.3-1.3.2-1.4-.2-.1-.5-.2Z" fill="currentColor" /></svg>Ordenar ahora</a
               >
             </article>
-            <article class="order-card order-card--yellow" id="orderNight">
-              <span class="shift-status"></span>
-              <small>NOCHE · 6:00 PM – 6:00 AM</small>
-              <strong>999 546 3816</strong>
+            <article class="turno turno--noche" id="orderNight">
+              <p class="turno-estado"><i aria-hidden="true"></i><span class="shift-status">Turno</span></p>
+              <svg class="turno-icono" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M20 14.6A8.4 8.4 0 0 1 9.4 4a8.4 8.4 0 1 0 10.6 10.6Z" /><path d="M17 3.2v3.6M15.2 5h3.6" /></svg>
+              <h3>Turno de noche <small>6:00 PM – 6:00 AM</small></h3>
+              <strong class="turno-numero">999 546 3816</strong>
+              <p class="turno-cuando"></p>
               <a
+                class="turno-boton"
                 href="https://wa.me/529995463816?text=Hola%2C%20quiero%20hacer%20un%20pedido%20en%20Caf%C3%A9%20Petropolys.%20%F0%9F%8D%BD%EF%B8%8F"
                 rel="noopener"
                 target="_blank"
-                >Ordenar ahora →</a
+                ><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M20.5 3.5a11.9 11.9 0 0 0-18.7 14L.2 23.8l6.5-1.7a12 12 0 0 0 17.1-10.9c0-2.9-1.2-5.6-3.3-7.7Zm-8.7 18.3a10 10 0 0 1-5.1-1.4l-.4-.2-3.9 1 1-3.8-.3-.4a10 10 0 1 1 8.7 4.8Zm5.5-7.5c-.3-.1-1.8-.9-2.1-1s-.5-.1-.7.2-.8 1-.9 1.2-.3.2-.6.1a8.2 8.2 0 0 1-4.1-3.6c-.3-.5.3-.5.9-1.6.1-.2 0-.4 0-.6l-1-2.3c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.6.1-.8.4-.3.3-1 1-1 2.4s1 2.8 1.2 3 2.1 3.2 5.1 4.5c1.9.8 2.6.9 3.5.8.6-.1 1.8-.7 2.1-1.4s.3-1.3.2-1.4-.2-.1-.5-.2Z" fill="currentColor" /></svg>Ordenar ahora</a
               >
             </article>
+            <div class="turnos-linea" aria-hidden="true">
+              <p class="turnos-hora"><span id="turnosHora">Hora de Mérida</span></p>
+              <div class="turnos-barra"><i></i><i></i><i></i><b></b></div>
+              <div class="turnos-marcas"><span>6 AM</span><span>6 PM</span></div>
+            </div>
           </div>
         </div>
         <div class="shell payment-services" aria-label="Pagos y facturación">

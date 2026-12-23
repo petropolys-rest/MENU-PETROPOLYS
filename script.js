@@ -26,6 +26,16 @@ function activeOrderConfig(date = new Date()) {
   );
   return hour >= 6 && hour < 18 ? day : night;
 }
+function meridaMinutes(date = new Date()) {
+  const parts = new Intl.DateTimeFormat("en-US", {
+      timeZone: "America/Merida",
+      hour: "numeric",
+      minute: "numeric",
+      hourCycle: "h23",
+    }).formatToParts(date),
+    value = (type) => Number(parts.find((part) => part.type === type).value);
+  return value("hour") * 60 + value("minute");
+}
 function setDynamicOrders() {
   const config = activeOrderConfig();
   document.querySelectorAll("[data-order-dynamic]").forEach((link) => {
@@ -33,6 +43,14 @@ function setDynamicOrders() {
   });
   document.getElementById("orderNowText").textContent =
     `${config.message} · ${config.label}`;
+  // Tarjetas de Pedidos: se enciende la del turno que contesta y se ve cuánto falta para el cambio
+  const now = meridaMinutes(),
+    isDay = config === day,
+    left = ((isDay ? 1080 : 360) - now + 1440) % 1440 || 1440,
+    h = Math.floor(left / 60),
+    m = left % 60,
+    wait = [h && `${h}\u00a0h`, m && `${m}\u00a0min`].filter(Boolean).join("\u00a0"),
+    change = isDay ? "6:00\u00a0PM" : "6:00\u00a0AM";
   [
     ["orderDay", day],
     ["orderNight", night],
@@ -41,9 +59,18 @@ function setDynamicOrders() {
       active = shift === config;
     card.classList.toggle("active", active);
     card.querySelector(".shift-status").textContent = active
-      ? "DISPONIBLE AHORA"
-      : "OTRO TURNO";
+      ? "Disponible ahora"
+      : "Fuera de turno";
+    card.querySelector(".turno-cuando").textContent = active
+      ? `Contesta hasta las ${change}, por ${wait} más.`
+      : `Disponible a las ${change}, en ${wait}.`;
   });
+  const shifts = document.getElementById("turnos");
+  shifts.dataset.turno = isDay ? "dia" : "noche";
+  shifts.style.setProperty("--ahora", (now / 1440).toFixed(4));
+  const h12 = Math.floor(now / 60) % 12 || 12;
+  document.getElementById("turnosHora").textContent =
+    `Ahora en Mérida: ${h12}:${String(now % 60).padStart(2, "0")} ${now < 720 ? "AM" : "PM"}`;
 }
 setDynamicOrders();
 setInterval(setDynamicOrders, 30000);
@@ -609,7 +636,8 @@ lightbox.addEventListener("keydown", (event) => {
       ".about-premium-cta",
       ".order-copy > p",
       ".order-live",
-      ".order-card",
+      ".turno",
+      ".turnos-linea",
       ".payment-services p",
       ".reviews-premium-head > p",
       ".reviews-google-link",
