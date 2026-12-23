@@ -96,3 +96,10 @@ Nosotros incluye las cuatro fotos del interior compartidas el 5 de octubre, con 
 - “Enviar pedido por WhatsApp” abre WhatsApp con el pedido ya escrito y lo dirige al turno disponible según la hora de Mérida (día: 999 224 9678, noche: 999 546 3816). El cliente solo toca enviar.
 - Animaciones: pestañas con indicador deslizante, tarjetas que entran escalonadas, punto naranja que vuela al carrito, contador que rebota y cajón lateral. Con “Reducir movimiento” todo funciona sin animaciones.
 - La portada ahora usa una foto fija de la fachada (`assets/portada-foto.webp`) en lugar del video. Los archivos del video siguen en `assets/` por si se quiere volver a usarlo.
+
+## Comida voladora de la portada
+
+- `comida.js` reemplaza a las líneas de viento (`viento.js`, eliminado). Al cargar, una ráfaga de comida en caricatura 3D cruza la portada una sola vez, a toda velocidad, y al terminar se borra.
+- Usa `tres.min.js` (biblioteca Three.js reducida), que se descarga aparte sin frenar la página.
+- Con «Reducir movimiento», ahorro de datos o sin 3D, la portada queda normal.
+- Para quitarla: borrar `comida.js`, `tres.min.js` y su `<script>` en `index.html`.
