@@ -108,3 +108,7 @@ Nosotros incluye las cuatro fotos del interior compartidas el 5 de octubre, con 
 
 - La tarjeta del turno que contesta se enciende sola (día 6:00 AM–6:00 PM, noche 6:00 PM–6:00 AM, hora de Mérida), crece y muestra “Disponible ahora” con el botón para ordenar. La otra queda apagada y dice a qué hora vuelve.
 - Debajo, una barra de 24 horas marca la hora actual. Todo se actualiza cada 30 segundos en `setDynamicOrders` (`script.js`).
+
+## Al cambiar estilos o scripts
+
+- En `index.html`, `styles.css` y los `.js` llevan `?v=AAAAMMDD`. Al modificar cualquiera, cambia ese número para que los visitantes no se queden con la versión guardada en su navegador.
