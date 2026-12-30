@@ -24,6 +24,24 @@
   const completo = (p) => [marcaDe(p), p.nombre].filter(Boolean).join(" ");
   const cuantos = (n) => (n === 1 ? "1 producto" : `${n} productos`);
 
+  // Los primeros de cada categoría se bajan al abrir el catálogo y se quedan en memoria:
+  // así al cambiar de pestaña ya están y no se ve un hueco en blanco.
+  const PRIMEROS = 8;
+  let guardadas = null;
+  function adelanta(lista) {
+    guardadas ||= tabs.flatMap((t) =>
+      lista
+        .filter((p) => p.categoria === t.dataset.cat)
+        .slice(0, PRIMEROS)
+        .map((p) => {
+          const img = new Image();
+          img.src = p.imagen;
+          img.decode().catch(() => {});
+          return img;
+        }),
+    );
+  }
+
   let datos = null;
   let categoria = tabs[0].dataset.cat;
   let origen = null;
@@ -31,7 +49,7 @@
   let altura = 0;
 
   function carga() {
-    datos ||= fetch(`${RUTA}productos.json?v=20261230`)
+    datos ||= fetch(`${RUTA}productos.json?v=20261230b`)
       .then((r) => {
         if (!r.ok) throw new Error(r.status);
         return r.json();
@@ -54,7 +72,7 @@
     const marca = marcaDe(p);
     const foto = crea("span", "ct-foto");
     const img = crea("img");
-    Object.assign(img, { alt: nombre, width: 480, height: 600, decoding: "async", loading: n < 8 ? "eager" : "lazy" });
+    Object.assign(img, { alt: nombre, width: 480, height: 600, decoding: n < PRIMEROS ? "sync" : "async", loading: n < PRIMEROS ? "eager" : "lazy" });
     img.src = p.imagen;
     foto.append(img);
     li.append(foto);
@@ -102,6 +120,7 @@
       return;
     }
     if (esta !== vuelta) return;
+    adelanta(lista);
     const palabras = llano(buscador.value).split(" ").filter(Boolean);
     const buscando = palabras.length > 0;
     marcaTabs(buscando ? null : categoria);

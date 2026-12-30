@@ -1,4 +1,4 @@
-/* Pedido en línea: estructura, estilo Espresso oscuro y micro-animaciones. */
+/* Pedido en línea: estructura, estilo vino y oro y micro-animaciones. */
 @font-face { font-family: "Fraunces Carta"; font-style: normal; font-weight: 100 900; font-display: swap; src: url("assets/fraunces-opsz.woff2") format("woff2"); }
 @font-face { font-family: "Fraunces Carta"; font-style: italic; font-weight: 100 900; font-display: swap; src: url("assets/fraunces-opsz-italica.woff2") format("woff2"); }
 
@@ -526,18 +526,18 @@
 }
 
 /* =====================================================================
-   ESPRESSO OSCURO: la sección es de noche y la comanda cuelga de un
-   riel de cobre, como en el paso de cocina.
+   VINO Y ORO: la sección es de noche y la comanda cuelga de un
+   riel de latón, como en el paso de cocina.
    ===================================================================== */
 :root .order-online {
-  --cream: #1b110d;
+  --cream: #320f16;
   --ink: #f7efe4;
-  --tenue: #c3b0a0;
-  --terracota: #e0814f;
-  --cobre: #d46a34;
+  --tenue: #efe5da;
+  --terracota: #e6b36a;
+  --cobre: #dfa659;
   --linea: #f7efe426;
   --serif: "Fraunces Carta", Georgia, serif;
-  background: radial-gradient(1000px 640px at 32% 620px, #4a2616b3, transparent 72%), #1b110d;
+  background: radial-gradient(1000px 640px at 32% 620px, #6b2430b3, transparent 72%), #320f16;
   color: var(--ink);
 }
 :root .order-online__head { grid-template-columns: 1.35fr 0.65fr; }
@@ -545,7 +545,7 @@
 :root .order-online__head h2 em { font-style: italic; font-weight: 300; color: var(--terracota); }
 :root .order-online__intro > p:first-child { color: var(--tenue); }
 :root .order-online__shift { color: #a9d6b8; }
-:root .cm-barra { background: #1b110d; box-shadow: 0 0 0 100vmax #1b110d; clip-path: inset(0 -100vmax -2px); }
+:root .cm-barra { background: #320f16; box-shadow: 0 0 0 100vmax #320f16; clip-path: inset(0 -100vmax -2px); }
 :root .cm-tab[aria-selected="true"] { color: #fff8ee; }
 :root .cm-tabs__raya { border-bottom: 2px solid var(--cobre); }
 :root .cm-buscar input { color-scheme: dark; }
@@ -575,7 +575,7 @@
   inset: -1px -28px;
   z-index: 0;
   border-radius: 4px;
-  background: radial-gradient(420px 130px at calc(var(--mx, 180px) + 28px) 50%, #e8874c57, #d46a3424 55%, transparent 100%);
+  background: radial-gradient(420px 130px at calc(var(--mx, 180px) + 28px) 50%, #e0a05057, #dfa65924 55%, transparent 100%);
   opacity: 0;
   transition: opacity 0.28s;
   pointer-events: none;
@@ -590,21 +590,21 @@
 @media (hover: hover) {
   :root #menuPanel:has(.fila:hover) .fila:not(:hover) { opacity: 0.6; }
   :root .fila:hover::before { opacity: 1; }
-  :root .fila:hover { border-color: #d46a3480; }
-  :root .fila:hover .cm-precio { color: #ffb68c; }
-  :root .cm-pedir:not(.is-on):hover { background: var(--cobre); border-color: var(--cobre); color: #1b110d; }
+  :root .fila:hover { border-color: #dfa65980; }
+  :root .fila:hover .cm-precio { color: #f8dcaa; }
+  :root .cm-pedir:not(.is-on):hover { background: var(--cobre); border-color: var(--cobre); color: #320f16; }
 }
 :root .cm-pedir { height: 38px; border: 1px solid #f7efe44d; border-radius: 999px; color: var(--ink); font: 500 14px/1 var(--sans); }
-:root .cm-pedir--uno:not(.is-on) { width: 38px; border-color: #d46a34; color: var(--terracota); }
+:root .cm-pedir--uno:not(.is-on) { width: 38px; border-color: #dfa659; color: var(--terracota); }
 :root .cm-pedir--uno:not(.is-on) button { width: 100%; font-size: 19px; }
 :root .cm-pedir--uno .palabra { display: none; }
 :root .cm-pedir--sabor:not(.is-on) button { gap: 7px; padding: 0 12px 0 15px; }
 :root .cm-pedir--sabor i { color: var(--terracota); font-size: 16px; }
 :root .cm-pedir--sabor:hover i { color: inherit; }
-:root .cm-pedir.is-on { background: #f7efe4; border-color: #f7efe4; color: #2a1a13; }
+:root .cm-pedir.is-on { background: #f7efe4; border-color: #f7efe4; color: #2b0d12; }
 :root .cm-pedir--uno.is-on { width: 96px; }
 :root .cm-pedir.is-on button { width: 32px; font-size: 18px; }
-:root .cm-pedir.is-on b { font-weight: 700; color: #a8431a; }
+:root .cm-pedir.is-on b { font-weight: 700; color: #8a2434; }
 /* Si los sabores no caben junto al nombre, bajan completos y empiezan donde empieza el nombre. */
 @container carta (max-width: 835px) {
   :root .fila--sabores .cm-sabores { grid-row: 2; grid-column: 1 / -1; justify-content: flex-start; margin-top: 12px; }
@@ -621,15 +621,15 @@
   height: 15px;
   margin-inline: -14px;
   border-radius: 3px;
-  background: linear-gradient(#f2b48e, #d9763f 22%, #a94c20 62%, #6d2c10);
+  background: linear-gradient(#f3d39a, #d9a050 22%, #a87430 62%, #6b4416);
 }
 :root .comanda,
 :root .cart-drawer {
-  --ink: #2a1a13;
+  --ink: #2b0d12;
   --tenue: #6a5143;
-  --terracota: #a8431a;
+  --terracota: #8a2434;
   --papel: transparent;
-  --raya: #2a1a1326;
+  --raya: #2b0d1226;
   --margen: transparent;
   --serif: "Fraunces Carta", Georgia, serif;
   background: url("assets/papel.png") #f5e8d2;
@@ -642,31 +642,31 @@
   -webkit-mask: linear-gradient(#000 0 0) top / 100% calc(100% - 9px) no-repeat, conic-gradient(from -45deg at bottom, #000 90deg, #0000 0) bottom / 18px 9px repeat-x;
   mask: linear-gradient(#000 0 0) top / 100% calc(100% - 9px) no-repeat, conic-gradient(from -45deg at bottom, #000 90deg, #0000 0) bottom / 18px 9px repeat-x;
 }
-:root .cm-lado .comanda::before { content: ""; position: absolute; inset: 0 0 auto; height: 34px; background: linear-gradient(#2a1a1359, transparent); pointer-events: none; }
+:root .cm-lado .comanda::before { content: ""; position: absolute; inset: 0 0 auto; height: 34px; background: linear-gradient(#2b0d1259, transparent); pointer-events: none; }
 @media (min-width: 1000px) {
   :root .comanda__links { top: 42px; }
 }
 :root .comanda h2 { font-weight: 400; font-size: 36px; letter-spacing: -0.04em; }
-:root .comanda__columnas { border-block: 1px dashed #2a1a1380; }
+:root .comanda__columnas { border-block: 1px dashed #2b0d1280; }
 :root .renglon { border-bottom-style: dashed; }
 :root .renglon__cant { padding-left: 0; }
 :root .comanda__columnas, :root .renglon { grid-template-columns: 34px minmax(0, 1fr) auto; }
 :root .comanda__vacia { min-height: 120px; padding: 18px 24px; background: none; line-height: 1.6; }
-:root .comanda__pie { border-top: 3px double #2a1a13; }
+:root .comanda__pie { border-top: 3px double #2b0d12; }
 :root .comanda__total b { font-weight: 400; font-size: 42px; }
-:root .comanda .field input, :root .comanda .field textarea, :root .comanda .field select { background: #fffaf0; border-color: #2a1a1340; border-radius: 3px; }
+:root .comanda .field input, :root .comanda .field textarea, :root .comanda .field select { background: #fffaf0; border-color: #2b0d1240; border-radius: 3px; }
 :root .comanda .cart-send { border-radius: 3px; }
-:root .item-sheet { --cream: #26170f; --ink: #f7efe4; --serif: "Fraunces Carta", Georgia, serif; border-radius: 6px; background: #26170f; color: #f7efe4; border: 1px solid #f7efe426; }
-:root .item-sheet :is(.item-sheet__cat, .field small) { color: #e0a27f; }
+:root .item-sheet { --cream: #3f151d; --ink: #f7efe4; --serif: "Fraunces Carta", Georgia, serif; border-radius: 6px; background: #3f151d; color: #f7efe4; border: 1px solid #f7efe426; }
+:root .item-sheet :is(.item-sheet__cat, .field small) { color: #efe5da; }
 :root .item-sheet h3 { font-weight: 350; font-size: 34px; }
-:root .item-sheet__desc { color: #c3b0a0; }
+:root .item-sheet__desc { color: #efe5da; }
 :root .item-sheet :is(.choice span, .field input, .stepper, .item-sheet__close) { background: #ffffff0a; border-color: #f7efe440; color: #f7efe4; }
-:root .item-sheet .choice input:checked + span { background: #f7efe4; border-color: #f7efe4; color: #2a1a13; }
-:root .item-sheet__submit { background: #d46a34; color: #1b110d; }
-:root .cart-fab { background: #f5e8d2; border-color: #f5e8d2; color: #2a1a13; box-shadow: 0 18px 40px -8px #000; }
-:root .cart-fab b { color: #a8431a; }
-:root .cart-fab__icon { background: #d46a34; }
-:root .cart-fab__count { background: #2a1a13; border-color: #f5e8d2; color: #f5e8d2; }
+:root .item-sheet .choice input:checked + span { background: #f7efe4; border-color: #f7efe4; color: #2b0d12; }
+:root .item-sheet__submit { background: #dfa659; color: #320f16; }
+:root .cart-fab { background: #f5e8d2; border-color: #f5e8d2; color: #2b0d12; box-shadow: 0 18px 40px -8px #000; }
+:root .cart-fab b { color: #8a2434; }
+:root .cart-fab__icon { background: #dfa659; }
+:root .cart-fab__count { background: #2b0d12; border-color: #f5e8d2; color: #f5e8d2; }
 @media (max-width: 720px) {
   :root .order-online__head h2 { font-size: clamp(44px, 12.5vw, 56px); }
   :root .cm-cuerpo { padding-top: 34px; }
@@ -691,8 +691,8 @@
   :root .order-online__head { grid-template-columns: 1fr; gap: 20px; }
 }
 .titulo h3 { text-wrap: balance; }
-/* El anillo de foco va en cobre. */
-:root { --foco: #d46a34; }
+/* El anillo de foco va en oro. */
+:root { --foco: #dfa659; }
 :is(.item-sheet, .comanda, .cm-barra, .cart-fab) button:focus-visible { outline: 2px solid var(--foco); outline-offset: 2px; }
 .cart-fab:focus-visible { outline: 2px solid var(--foco); }
 @media (prefers-reduced-motion: reduce) {
@@ -724,7 +724,7 @@
   z-index: -1;
   inset: 0 0 auto;
   height: 620px;
-  background: radial-gradient(48% 60% at 27% 36%, #c65f2a52, #8a401a29 48%, transparent 100%);
+  background: radial-gradient(48% 60% at 27% 36%, #c98a4252, #7d3a2a29 48%, transparent 100%);
   transform-origin: 0 0;
   pointer-events: none;
 }
@@ -752,7 +752,7 @@
 }
 .motion .order-online.entra h2 em {
   color: transparent;
-  background: linear-gradient(105deg, var(--terracota) 40%, #ffd9b8 47%, #fff6ec 50%, #ffd9b8 53%, var(--terracota) 60%) 100% 0 / 280% 100% no-repeat;
+  background: linear-gradient(105deg, var(--terracota) 40%, #f8dcaa 47%, #fff8ea 50%, #f8dcaa 53%, var(--terracota) 60%) 100% 0 / 280% 100% no-repeat;
   -webkit-background-clip: text;
   background-clip: text;
   animation:
@@ -809,7 +809,7 @@
   isolation: isolate;
 }
 :root .fila::before {
-  background: linear-gradient(90deg, transparent, #d46a3421 12% 70%, transparent);
+  background: linear-gradient(90deg, transparent, #dfa65921 12% 70%, transparent);
 }
 :root .fila > * {
   z-index: 1;
@@ -826,7 +826,7 @@
     top: -105px;
     width: 340px;
     height: 210px;
-    background: radial-gradient(closest-side, #ffb27a4d, #e8874c26 45%, transparent);
+    background: radial-gradient(closest-side, #f5cd8f4d, #e0a05026 45%, transparent);
     transform: translate(var(--lx, 180px), var(--ly, 40px));
     opacity: 0;
     transition: opacity 0.3s;
@@ -844,8 +844,8 @@
   z-index: -1;
   inset: -1px;
   border-radius: 999px;
-  background: radial-gradient(closest-side, #ffb27a00 40%, #f08a4ecc);
-  box-shadow: 0 0 14px 1px #e8773ecc;
+  background: radial-gradient(closest-side, #f5cd8f00 40%, #e6a855cc);
+  box-shadow: 0 0 14px 1px #d97e3ecc;
   opacity: 0;
   pointer-events: none;
 }
@@ -858,14 +858,14 @@
   height: 15px;
   margin-inline: -14px;
   border-radius: 3px;
-  background: linear-gradient(#f2b48e, #d9763f 22%, #a94c20 62%, #6d2c10);
+  background: linear-gradient(#f3d39a, #d9a050 22%, #a87430 62%, #6b4416);
   overflow: hidden;
 }
 .riel i {
   position: absolute;
   inset: 0 auto 0 0;
   width: 46%;
-  background: linear-gradient(100deg, transparent, #ffe2c855 30%, #fffaf2f2 50%, #ffe2c855 70%, transparent);
+  background: linear-gradient(100deg, transparent, #ffedcb55 30%, #fffaf2f2 50%, #ffedcb55 70%, transparent);
   opacity: 0;
 }
 /* La sombra va aparte del papel: así el papel puede moverse sin recalcularla. */
@@ -933,7 +933,7 @@
   position: absolute;
   inset: 0 auto 0 0;
   width: 42%;
-  background: linear-gradient(100deg, transparent, #f2a26f80 34%, #fffdf8 50%, #f2a26f80 66%, transparent);
+  background: linear-gradient(100deg, transparent, #e9bb7480 34%, #fffdf8 50%, #e9bb7480 66%, transparent);
   opacity: 0;
 }
 /* "Borrar todo" vive en el encabezado de la comanda en computadora, y abajo en celular. */
@@ -950,7 +950,7 @@
   overflow-x: clip;
 }
 :root .order-online {
-  background: #1b110d;
+  background: #320f16;
 }
 .order-online::before {
   display: none;
@@ -981,7 +981,7 @@
   width: min(92vw, 1260px);
   height: 156px;
   translate: -50% 0;
-  background: radial-gradient(closest-side, #fff7ea, #ffd3a3d9 16%, #f7914aa6 40%, #d4602a40 70%, transparent);
+  background: radial-gradient(closest-side, #fff7ea, #ffe2add9 16%, #eba24fa6 40%, #c9702f40 70%, transparent);
 }
 .motion .en-vista .hz-sol {
   animation: hz-late 6s ease-in-out infinite alternate;
@@ -1014,14 +1014,14 @@
 /* Título: de muy borroso a nítido en 700 ms y un barrido de luz con halo. */
 :root .order-online__head h2 em {
   position: relative;
-  color: #f08f5a;
+  color: #e6b36a;
 }
 .motion .order-online.entra .titular {
   animation: enfoca-fuerte 0.7s cubic-bezier(0.16, 0.8, 0.24, 1) backwards;
 }
 .motion .order-online.entra h2 em {
-  --base: #f08f5a;
-  background-image: linear-gradient(105deg, var(--base) 36%, #ffe0c2 45%, #ffffff 50%, #ffe0c2 55%, var(--base) 64%);
+  --base: #e6b36a;
+  background-image: linear-gradient(105deg, var(--base) 36%, #fbe7c2 45%, #ffffff 50%, #fbe7c2 55%, var(--base) 64%);
   animation:
     enfoca-fuerte 0.7s cubic-bezier(0.16, 0.8, 0.24, 1) 0.12s backwards,
     barrido 1.35s cubic-bezier(0.5, 0.05, 0.3, 1) 0.5s backwards;
@@ -1033,7 +1033,7 @@
   inset: 0;
   padding: inherit;
   color: transparent;
-  background: linear-gradient(105deg, transparent 38%, #ffb067 46%, #fff1df 50%, #ffb067 54%, transparent 62%) 0 0 / 280% 100% no-repeat;
+  background: linear-gradient(105deg, transparent 38%, #eebb6c 46%, #fff6e2 50%, #eebb6c 54%, transparent 62%) 0 0 / 280% 100% no-repeat;
   -webkit-background-clip: text;
   background-clip: text;
   filter: blur(11px);
@@ -1050,7 +1050,7 @@
 .riel {
   background:
     linear-gradient(90deg, #0000 0 8%, #fff3 22%, #0000 38% 60%, #ffffff2e 76%, #0000 90%),
-    linear-gradient(#ffd2b0, #e58a55 16%, #c4622d 48%, #8f3d17 78%, #5c230c);
+    linear-gradient(#ffe9bd, #e6b36a 16%, #c08a3f 48%, #8a5a22 78%, #54330f);
 }
 .riel__pulso,
 .riel__cursor {
@@ -1060,7 +1060,7 @@
 .riel .riel__cursor {
   width: 130px;
   margin-left: -65px;
-  background: radial-gradient(closest-side, #fff6e9e6, #ffd9b466 45%, transparent);
+  background: radial-gradient(closest-side, #fff6e9e6, #fbe0ae66 45%, transparent);
   opacity: 0;
   transition: opacity 0.3s;
 }
@@ -1095,7 +1095,7 @@
   width: 120%;
   aspect-ratio: 1;
   margin: -60% 0 0 -60%;
-  background: conic-gradient(transparent 0 50%, #ffb46a 72%, #fff3dc 84%, #ffffff 90%, #ffb46a 95%, transparent);
+  background: conic-gradient(transparent 0 50%, #eebc70 72%, #fff3dc 84%, #ffffff 90%, #eebc70 95%, transparent);
 }
 .motion .comanda-viva .cart-send__borde {
   opacity: 1;
@@ -1130,7 +1130,7 @@
   top: -260px;
   width: 520px;
   height: 520px;
-  background: radial-gradient(closest-side, #fffdf4, #ffdcaad9 32%, #f5b07a5c 60%, transparent);
+  background: radial-gradient(closest-side, #fffdf4, #ffdcaad9 32%, #eec27f5c 60%, transparent);
   mix-blend-mode: normal;
 }
 .con-luz .comanda__luz {
@@ -1167,27 +1167,27 @@
 
 /* =====================================================================
    LEGIBILIDAD: contraste alto y letra más grande.
-   El cobre queda solo como adorno (raya, horizonte, riel, bordes); nunca
+   El oro queda solo como adorno (raya, horizonte, riel, bordes); nunca
    en texto que haya que leer.
    ===================================================================== */
 :root .order-online {
   --ink: #fffdf9;
-  --tenue: #eae0d5;
-  --terracota: #f28b50;
-  --cobre: #f28b50;
+  --tenue: #efe5da;
+  --terracota: #e6b36a;
+  --cobre: #e6b36a;
 }
 :root .order-online__head h2 em {
-  color: #ffd9b8;
+  color: #f8dcaa;
 }
 .motion .order-online.entra h2 em {
-  --base: #ffd9b8;
-  background-image: linear-gradient(105deg, var(--base) 34%, #ff9a52 43%, #ffffff 50%, #ff9a52 57%, var(--base) 66%);
+  --base: #f8dcaa;
+  background-image: linear-gradient(105deg, var(--base) 34%, #e6a24f 43%, #ffffff 50%, #e6a24f 57%, var(--base) 66%);
 }
 :root .order-online__intro > p:first-child {
   font-size: 17px;
   font-weight: 500;
   line-height: 1.6;
-  color: #eae0d5;
+  color: #efe5da;
   text-wrap: pretty;
 }
 :root .order-online__shift {
@@ -1197,7 +1197,7 @@
 :root .cm-tab {
   font-size: 15px;
   font-weight: 600;
-  color: #d9cec2;
+  color: #efe5da;
 }
 :root .cm-tab:hover,
 :root .cm-tab[aria-selected="true"] {
@@ -1211,15 +1211,15 @@
   color: #fffdf9;
 }
 :root .cm-buscar input::placeholder {
-  color: #d9cec2;
+  color: #efe5da;
 }
 :root .cm-buscar svg {
-  color: #eae0d5;
+  color: #efe5da;
 }
 :root .titulo p {
   font-size: 21px;
   font-weight: 400;
-  color: #eae0d5;
+  color: #efe5da;
   text-wrap: balance;
 }
 :root .fila h4 {
@@ -1233,7 +1233,7 @@
 :root .cm-desc {
   font-size: 16px;
   font-weight: 500;
-  color: #eae0d5;
+  color: #efe5da;
 }
 :root .cm-desc b {
   font-weight: 700;
@@ -1241,7 +1241,7 @@
 }
 :root .cm-carta .order-online__fine {
   font-size: 15px;
-  color: #eae0d5;
+  color: #efe5da;
 }
 @media (hover: hover) {
   :root #menuPanel:has(.fila:hover) .fila:not(:hover) {
@@ -1249,7 +1249,7 @@
   }
   /* La luz del cursor baja un poco para no restarle fuerza a las letras. */
   .fila::after {
-    background: radial-gradient(closest-side, #ffb27a33, #e8874c1a 45%, transparent);
+    background: radial-gradient(closest-side, #f5cd8f33, #e0a0501a 45%, transparent);
   }
 }
 
@@ -1275,31 +1275,31 @@
 }
 :root .cm-pedir.is-on,
 :root .cm-pedir.is-on b {
-  color: #241711;
+  color: #2b0d12;
 }
 :root .cm-pedir.is-on b {
   font-size: 16px;
 }
 @media (hover: hover) {
   :root .cm-pedir:not(.is-on):hover {
-    background: #f28b50;
-    border-color: #f28b50;
-    color: #1b110d;
+    background: #e6b36a;
+    border-color: #e6b36a;
+    color: #320f16;
   }
 }
 
-/* Comanda: todo el texto en café muy oscuro y un punto más grande. */
+/* Comanda: todo el texto en vino muy oscuro y un punto más grande. */
 :root .comanda,
 :root .cart-drawer {
-  --ink: #241711;
-  --tenue: #241711;
-  --terracota: #241711;
-  --green: #241711;
+  --ink: #2b0d12;
+  --tenue: #2b0d12;
+  --terracota: #2b0d12;
+  --green: #2b0d12;
 }
 :root .comanda__turno {
   font-size: 15px;
   line-height: 1.4;
-  color: #241711;
+  color: #2b0d12;
 }
 :root .comanda__columnas {
   font-size: 15px;
@@ -1330,32 +1330,32 @@
   font-size: inherit;
   font-weight: 700;
 }
-/* Sin el color cobre, el subrayado avisa que se puede tocar. */
+/* Sin color en la letra, el subrayado avisa que se puede tocar. */
 :root .renglon__extra:not([aria-pressed="true"]) {
-  text-decoration: underline 1.5px #c5602c;
+  text-decoration: underline 1.5px #8a2434;
   text-underline-offset: 4px;
 }
 :root .renglon__extra[aria-pressed="true"] {
-  color: #241711;
+  color: #2b0d12;
 }
 :root .renglon__nota {
   font-size: 16px;
-  color: #241711;
+  color: #2b0d12;
 }
 :root .comanda :is(.field > span, .comanda__mas summary) {
   font-size: 15px;
-  color: #241711;
+  color: #2b0d12;
 }
 :root .comanda__mas summary::marker {
-  color: #c5602c;
+  color: #8a2434;
 }
 :root .comanda .field small {
   font-size: 15px;
-  color: #241711;
+  color: #2b0d12;
 }
 :root .comanda .field :is(input, textarea, select) {
   font-size: 16px;
-  color: #241711;
+  color: #2b0d12;
 }
 :root .comanda :is(input, textarea)::placeholder {
   color: #55433a;
@@ -1373,24 +1373,24 @@
   white-space: nowrap;
 }
 :root .comanda .cart-send:disabled {
-  color: #241711;
+  color: #2b0d12;
 }
 :root .comanda__aviso {
   font-size: 14px;
-  color: #241711;
+  color: #2b0d12;
 }
 :root .comanda__links button {
   font-size: 15px;
-  color: #241711;
+  color: #2b0d12;
 }
 :root .cart-sent {
   font-size: 15px;
 }
 :root .cart-fab {
-  color: #241711;
+  color: #2b0d12;
 }
 :root .cart-fab b {
-  color: #241711;
+  color: #2b0d12;
 }
 :root .cart-fab__count {
   font-size: 14px;
@@ -1398,7 +1398,7 @@
 
 /* Ventana de opciones de los paquetes. */
 :root .item-sheet :is(.item-sheet__cat, .item-sheet__desc, .field small) {
-  color: #eae0d5;
+  color: #efe5da;
 }
 :root .item-sheet :is(.item-sheet__cat, .item-sheet__desc, .choice-group legend, .field > span, .field small, .choice span) {
   font-size: 15px;
@@ -1415,16 +1415,16 @@
   font-size: 16px;
 }
 :root .item-sheet input::placeholder {
-  color: #d9cec2;
+  color: #efe5da;
   opacity: 1;
 }
 :root .item-sheet .choice input:checked + span {
   background: #fffdf9;
   border-color: #fffdf9;
-  color: #241711;
+  color: #2b0d12;
 }
 :root .item-sheet__submit {
-  background: #f28b50;
+  background: #e6b36a;
   font-size: 16px;
 }
 @media (max-width: 1240px) {

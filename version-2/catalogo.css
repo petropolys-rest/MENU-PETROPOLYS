@@ -37,11 +37,8 @@
 }
 .vitrina__buscar svg { width: 19px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; }
 .vitrina__rejilla { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-top: 14px; }
-.vitrina__pieza { display: block; border-radius: 10px; background: #fff; overflow: hidden; }
-.vitrina__pieza img { display: block; width: 100%; height: auto; aspect-ratio: 4 / 4.7; object-fit: contain; }
-.vitrina__frente { position: absolute; width: 37%; height: auto; pointer-events: none; transition: translate 0.6s var(--ease-out); }
-.vitrina__frente--a { left: 1.5%; bottom: 8px; }
-.vitrina__frente--b { right: 0; bottom: 8px; }
+.vitrina__pieza { display: grid; place-items: center; aspect-ratio: 1 / 1.16; padding: 6%; border-radius: 10px; background: #fff; overflow: hidden; }
+.vitrina__pieza img { display: block; width: 100%; height: 100%; max-width: 100%; max-height: 100%; min-height: 0; object-fit: contain; }
 .products-section .catalog-book__hint { bottom: -50px; font-size: 17px; letter-spacing: 0; color: #ffc43d; }
 
 /* Tarjetas 01–05 */
@@ -97,7 +94,7 @@ html:has(.ct[open]) { overflow: hidden; scrollbar-gutter: auto; }
 .ct-buscar input::-webkit-search-cancel-button { appearance: none; width: 22px; height: 22px; cursor: pointer; background: #5b443b; -webkit-mask: var(--equis) center / 18px no-repeat; mask: var(--equis) center / 18px no-repeat; }
 .ct-cerrar { display: grid; place-items: center; width: 50px; height: 50px; border: 1.5px solid #fff9ef66; border-radius: 50%; background: none; color: var(--cream); cursor: pointer; transition: background 0.2s, color 0.2s; }
 .ct-cerrar svg { width: 20px; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; }
-.ct-tabs { display: flex; gap: 30px; overflow-x: auto; scrollbar-width: none; }
+.ct-tabs { display: flex; gap: 30px; padding-bottom: 5px; overflow-x: auto; scrollbar-width: none; }
 .ct-tabs::-webkit-scrollbar { display: none; }
 .ct-tab {
   position: relative;
@@ -112,11 +109,12 @@ html:has(.ct[open]) { overflow: hidden; scrollbar-gutter: auto; }
   cursor: pointer;
   transition: color 0.2s;
 }
-.ct-tab::after { content: ""; position: absolute; inset: auto 0 0; height: 4px; border-radius: 4px 4px 0 0; background: var(--yellow); scale: 0 1; transition: scale 0.35s var(--ease-out); }
+.ct-tab::after { content: ""; position: absolute; inset: auto 0 0; height: 4px; border-radius: 4px; background: var(--yellow); scale: 0 1; transition: scale 0.35s var(--ease-out); }
 .ct-tab[aria-selected="true"] { color: #ffc43d; }
 .ct-tab[aria-selected="true"]::after { scale: 1 1; }
 .ct :focus-visible { outline: 3px solid #b8560a; outline-offset: 3px; }
 .ct-tope :focus-visible { outline-color: #ffc43d; }
+.ct-fila h2:focus-visible { outline: none; }
 .ct-tab:focus-visible { outline-offset: -4px; }
 
 .ct-cuerpo { flex: 1; min-height: 0; overflow-y: auto; overscroll-behavior: contain; scrollbar-gutter: stable; }
@@ -144,14 +142,13 @@ html:has(.ct[open]) { overflow: hidden; scrollbar-gutter: auto; }
   .ct-tab[aria-selected="true"]:hover { color: #ffc43d; }
   .ct-foto img { transition: scale 0.5s var(--ease-out); }
   .ct-item:hover .ct-foto img { scale: 1.035; }
-  .vitrina:hover .vitrina__frente { translate: 0 -10px; }
 }
 .motion .ct[open] { animation: ct-abre 0.42s var(--ease-out); }
 .motion .ct[open]::backdrop { animation: ct-fondo 0.3s ease-out; }
 .motion .ct-entra .ct-item { animation: ct-item 0.42s var(--ease-out) backwards; animation-delay: calc(min(var(--n), 11) * 24ms); }
 @keyframes ct-abre { from { opacity: 0; transform: translateY(32px); } }
 @keyframes ct-fondo { from { opacity: 0; } }
-@keyframes ct-item { from { opacity: 0; transform: translateY(14px); } }
+@keyframes ct-item { from { transform: translateY(14px); } }
 
 @media (max-width: 1180px) {
   .products-section .catalog-categories { grid-template-columns: repeat(3, minmax(0, 1fr)); }
@@ -179,8 +176,6 @@ html:has(.ct[open]) { overflow: hidden; scrollbar-gutter: auto; }
   .products-section .catalog-book-wrap { padding-top: 22px; }
   .vitrina__hoja { margin-inline: 16px 14px; padding: 14px 14px 16px; }
   .vitrina__rejilla { gap: 8px; margin-top: 10px; }
-  .vitrina__frente--a { left: 0; bottom: 4px; }
-  .vitrina__frente--b { right: -1%; bottom: 4px; }
   .products-section .catalog-categories { grid-template-columns: 1fr; }
   .products-section .catalog-category { min-height: 0; }
   .products-section .catalog-category strong { font-size: 20px; }
