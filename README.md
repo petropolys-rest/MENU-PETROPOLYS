@@ -84,8 +84,9 @@ Nosotros incluye las cuatro fotos del interior compartidas el 5 de octubre, con 
 
 ## Productos y catálogo (v29)
 
-- Sección **Productos** entre Pedidos y Reseñas, con enlace en el menú. El catálogo **solo se visualiza**: sus 27 páginas están como imágenes en `assets/catalogo/` y se abren en el visor; no hay descarga ni PDF en el sitio.
-- Categorías con descripción breve (sin cifras) y dos tiras de productos (`assets/productos/`) que abren la página donde aparece cada uno.
+- Sección **Productos** entre Pedidos y Reseñas, con enlace en el menú. El catálogo es interactivo (`catalogo.js`, `catalogo.css`): 98 productos en 5 pestañas con buscador, sin precios. Los datos están en `assets/catalogo-web/productos.json` y las fotos en esa misma carpeta.
+- Categorías con descripción breve y dos tiras de productos; cada una abre el catálogo en su categoría.
+- La página anterior está completa en la rama `respaldo-2026-12-30`.
 
 ## Pedido en línea con carrito (v30)
 
