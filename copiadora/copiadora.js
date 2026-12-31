@@ -55,7 +55,19 @@
   dato("clabe", cuenta.clabe && cuenta.clabe.replace(/\D/g, "").replace(/(\d{3})(\d{3})(\d{11})(\d)/, "$1 $2 $3 $4"), true);
   dato("banco", cuenta.banco);
   const letras = "ACDEFHJKMNPRTUVWXY3479";
-  const folio = Array.from(crypto.getRandomValues(new Uint8Array(4)), (n) => letras[n % letras.length]).join("");
+  // El código se recuerda en este equipo por si recargan después de pagar. Cambia a las 24 horas,
+  // o una hora después de abrir WhatsApp, para que un pedido nuevo tenga el suyo.
+  const HORA = 3600000;
+  const guardaCodigo = (d) => { try { localStorage.setItem("copiadora-pedido", JSON.stringify(d)); } catch { /* sin memoria: dura lo que la página */ } };
+  let codigo = null;
+  try { codigo = JSON.parse(localStorage.getItem("copiadora-pedido")); } catch { /* igual */ }
+  const sirve = /^[A-Z0-9]{4}$/.test(codigo?.folio) && Date.now() - codigo.creado < 24 * HORA && !(Date.now() - codigo.enviado > HORA);
+  if (!sirve) {
+    codigo = { folio: Array.from(crypto.getRandomValues(new Uint8Array(4)), (n) => letras[n % letras.length]).join(""), creado: Date.now() };
+    guardaCodigo(codigo);
+  }
+  const folio = codigo.folio;
+  $("whats").addEventListener("click", () => { codigo.enviado = Date.now(); guardaCodigo(codigo); });
   $("folio").textContent = folio;
   document.addEventListener("click", async (e) => {
     const b = e.target.closest("[data-copia]");
@@ -90,7 +102,16 @@
   const van = (p) => p.hojas.filter(va).length;
   const sinFondo = (p) => p.hojas.some((h) => va(h) && h.plan);
   const paginas = (p) => (p.tipo === "manual" ? p.paginas : p.juntas ? Math.ceil(van(p) / 2) : van(p));
-  const importe = (p) => paginas(p) * p.copias * precios[p.color ? "color" : "negro"];
+  // Color: h.color es true (trae color), false (no trae) o nada (no se pudo ver).
+  // Cada página o foto con color se cobra a color y las demás no, salvo que el cliente escoja todo en blanco y negro.
+  const puedeColor = (p) => p.tipo === "manual" || p.hojas.some((h) => va(h) && h.color !== false);
+  const traeColor = (p) => p.hojas.some((h) => va(h) && h.color);
+  const vaAColor = (p, h) => p.color && h.color !== false;
+  const precio = (p, h) => precios[vaAColor(p, h) ? "color" : "negro"];
+  // En fotos se cobra cada una, aunque vayan dos en la misma hoja: gastan tinta de dos.
+  const importe = (p) => p.copias * (p.tipo === "manual"
+    ? p.paginas * precios[p.color ? "color" : "negro"]
+    : p.hojas.filter(va).reduce((s, h) => s + precio(p, h), 0));
 
   async function recibe(lista) {
     const nuevos = [...lista];
@@ -165,6 +186,7 @@
       h.revisada = true;
       try {
         const c = await dibuja(p, h, 760);
+        h.color = Fondo.traeColor(c);
         const plan = Fondo.analiza(c);
         if (plan) {
           h.antes = await aUrl(c);
@@ -319,7 +341,11 @@
   }
   let serie = 0;
   function agrega(p) {
-    piezas.push(Object.assign(p, { id: ++serie, hojas: p.hojas || [], color: false, copias: 1, juntas: false }));
+    piezas.push(Object.assign(p, { id: ++serie, hojas: p.hojas || [], quiere: null, copias: 1, juntas: false }));
+    Object.defineProperty(p, "color", {
+      get: () => puedeColor(p) && (p.quiere ?? traeColor(p)),
+      set: (v) => { p.quiere = v; },
+    });
   }
   function avisa(texto) {
     $("aviso").hidden = !texto;
@@ -441,7 +467,7 @@
       const caja = crea("input");
       Object.assign(caja, { type: "checkbox", id: `junta${p.id}`, checked: p.juntas });
       caja.addEventListener("change", () => { p.juntas = caja.checked; cuentas(); });
-      junta.append(caja, "Dos fotos por página, como la INE por los dos lados");
+      junta.append(caja, "Dos fotos por página, como la INE por los dos lados. Se cobra por foto.");
       el.append(junta);
     }
 
@@ -451,15 +477,18 @@
     const grupo = crea("div", "tinta");
     grupo.setAttribute("role", "radiogroup");
     grupo.setAttribute("aria-label", "Tinta");
+    p.radios = [];
     [["Blanco y negro", false], ["Color", true]].forEach(([texto, color]) => {
       const l = crea("label");
       const r = crea("input");
       Object.assign(r, { type: "radio", name: `tinta${p.id}`, checked: p.color === color });
-      r.addEventListener("change", () => { p.color = color; el.classList.toggle("es-negro", !color); cuentas(); });
+      r.addEventListener("change", () => { p.color = color; cuentas(); });
+      p.radios[+color] = r;
       l.append(r, crea("span", "", `${texto} ${pesos(precios[color ? "color" : "negro"])}`));
       grupo.append(l);
     });
-    tinta.append(grupo);
+    p.dice = crea("p", "dice");
+    tinta.append(grupo, p.dice);
     if (p.tipo === "manual") ajustes.append(contador("Páginas", `paginas${p.id}`, p.paginas, (n) => (p.paginas = n)));
     ajustes.append(tinta, contador("Copias", `copias${p.id}`, p.copias, (n) => (p.copias = n)));
     const imp = crea("p", "importe");
@@ -497,6 +526,25 @@
     return r.map(([a, b]) => (a === b ? `${a}` : b === a + 1 ? `${a}, ${b}` : `${a} a ${b}`)).join(", ");
   }
 
+  function pintaTinta(p) {
+    const color = p.color;
+    p.radios[0].checked = !color;
+    p.radios[1].checked = color;
+    p.radios[1].disabled = !puedeColor(p);
+    p.el.classList.toggle("es-negro", !color);
+    const cosa = p.tipo === "fotos" ? (p.hojas.length > 1 ? "Tus fotos traen" : "Tu foto trae") : "Tu archivo trae";
+    p.dice.textContent = p.tipo === "manual" || revisando ? ""
+      : !puedeColor(p) ? `${cosa.replace(/traen?$/, "no $&")} color.`
+      : color && tintaDe(p) !== "color" ? `${p.tipo === "fotos" ? "Fotos" : "Páginas"}: ${tintaDe(p)}. Si quieres, cámbialo todo a blanco y negro.`
+      : traeColor(p) ? (color ? `${cosa} color. Si quieres, ${cosa.includes("fotos") ? "cámbialas" : cosa.includes("foto") ? "cámbiala" : "cámbialo"} a blanco y negro.` : `${cosa} color, pero ${cosa.includes("fotos") ? "se imprimen" : "se imprime"} en blanco y negro.`)
+      : "";
+  }
+  // «color», «blanco y negro» o cuántas van de cada una.
+  function tintaDe(p) {
+    const van = p.hojas.filter(va);
+    const n = van.filter((h) => vaAColor(p, h)).length;
+    return !p.color ? "blanco y negro" : p.tipo !== "manual" && n < van.length ? `${n} a color y ${van.length - n} en blanco y negro` : "color";
+  }
   let cobra = false;
   function cuentas() {
     let total = 0;
@@ -506,7 +554,8 @@
       const $$ = importe(p);
       total += $$;
       hojas += n * p.copias;
-      if (p.precioFondo) p.precioFondo.textContent = `Se lee mejor y ${p.hojas.filter((h) => h.plan).length > 1 ? "cada una" : ""} te sale en ${pesos(precios[p.color ? "color" : "negro"])}.`.replace("  ", " ");
+      pintaTinta(p);
+      if (p.precioFondo) p.precioFondo.textContent = `Se lee mejor y ${p.hojas.filter((h) => h.plan).length > 1 ? "cada una" : ""} te sale en ${[...new Set(p.hojas.filter((h) => h.plan).map((h) => pesos(precio(p, h))))].sort().join(" o ")}.`.replace("  ", " ");
       p.cuantas.textContent = !n ? "Se cotiza aparte" : p.tipo === "manual"
         ? cuantas(n, "página", "páginas")
         : p.tipo === "fotos"
@@ -514,7 +563,8 @@
           : van(p) < p.hojas.length
             ? `${n} de ${p.hojas.length} páginas`
             : cuantas(n, "página", "páginas");
-      p.imp[0].textContent = !n ? "" : p.copias > 1 ? `${n} × ${p.copias} copias` : cuantas(n, "página", "páginas");
+      const cobro = p.juntas ? cuantas(van(p), "foto", "fotos") : cuantas(n, "página", "páginas");
+      p.imp[0].textContent = !n ? "" : p.copias > 1 ? `${cobro} × ${p.copias} copias` : cobro;
       p.imp[1].textContent = n ? pesos($$) : "Por cotizar";
     }
     $("panEstado").textContent = revisando ? "Revisando páginas…" : hojas ? cuantas(hojas, "página", "páginas") : "Lista para tu archivo";
@@ -547,10 +597,10 @@
     const nombre = $("nombre").value.trim();
     const lineas = piezas.filter(paginas).map((p, i) => {
       const n = paginas(p);
-      const partes = [cuantas(n, "página", "páginas"), p.color ? "color" : "blanco y negro", cuantas(p.copias, "copia", "copias")];
+      const partes = [cuantas(n, "página", "páginas"), tintaDe(p), cuantas(p.copias, "copia", "copias")];
       if (p.tipo === "pdf" && !sinFondo(p) && van(p) < p.hojas.length) partes.splice(1, 0, `solo ${van(p) === 1 ? "la" : "las"} ${rango(p)}`);
-      if (p.juntas) partes.push("dos fotos por página");
-      return `${i + 1}. ${sinFondo(p) ? `${nombreLimpio(p)} (imprimir completo)` : p.nombre}: ${partes.join(", ")} = ${pesos(importe(p))}`;
+      if (p.juntas) partes.splice(0, 1, `${cuantas(van(p), "foto", "fotos")}, dos por página (${cuantas(n, "hoja", "hojas")})`);
+      return `${i + 1}. ${sinFondo(p) ? `${nombreLimpio(p)} (imprimir completo)` : p.tipo === "fotos" && p.hojas.length > 1 ? "Fotos" : p.nombre}: ${partes.join(", ")} = ${pesos(importe(p))}`;
     });
     const texto = [
       "Hola, hice un pedido de impresión en su página.",

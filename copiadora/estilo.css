@@ -104,7 +104,7 @@ a { color: inherit; }
 .es-negro .par img { filter: grayscale(1); }
 #guardados { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
 #guardados .copiar { max-width: 100%; padding-block: 8px; overflow-wrap: anywhere; text-align: left; }
-.ajustes { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 16px 28px; margin-top: 18px; padding-top: 18px; border-top: 1.5px dashed #0004; }
+.ajustes { display: flex; flex-wrap: wrap; align-items: flex-start; gap: 16px 28px; margin-top: 18px; padding-top: 18px; border-top: 1.5px dashed #0004; }
 .ajuste > span, .campo { display: block; margin-bottom: 6px; font-size: 15px; font-weight: 700; }
 .tinta { display: inline-grid; grid-template-columns: 1fr 1fr; border-radius: 10px; box-shadow: inset 0 0 0 2px var(--negro); overflow: hidden; }
 .tinta label { position: relative; cursor: pointer; }
@@ -112,11 +112,14 @@ a { color: inherit; }
 .tinta span { display: grid; place-items: center; min-height: 48px; padding: 0 16px; font-size: 16px; font-weight: 700; white-space: nowrap; }
 .tinta input:checked + span { background: var(--negro); color: #fff; }
 .tinta input:focus-visible + span { outline: 3px solid #0a58ca; outline-offset: -5px; }
+.tinta input:disabled + span { color: #6a6a6a; background: #ececea; cursor: default; }
+.dice { margin-top: 7px; font-size: 15px; color: var(--gris); max-width: 24em; }
+.dice:empty { display: none; }
 .cuenta { display: inline-flex; align-items: center; border-radius: 10px; box-shadow: inset 0 0 0 2px var(--negro); }
 .cuenta button { width: 48px; height: 48px; border: 0; background: none; font-size: 24px; font-weight: 700; line-height: 1; cursor: pointer; }
 .cuenta input { width: 54px; height: 48px; border: 0; background: none; text-align: center; font-size: 19px; font-weight: 800; appearance: textfield; -moz-appearance: textfield; }
 .cuenta input::-webkit-inner-spin-button { appearance: none; margin: 0; }
-.importe { margin-left: auto; text-align: right; line-height: 1.15; }
+.importe { align-self: flex-end; margin-left: auto; text-align: right; line-height: 1.15; }
 .importe small { display: block; font-size: 15px; color: var(--gris); }
 .importe b { font-size: 32px; font-weight: 850; font-stretch: 108%; }
 .junta { display: flex; align-items: center; gap: 12px; min-height: 48px; margin-top: 12px; font-weight: 600; cursor: pointer; }
@@ -267,7 +270,8 @@ footer p:first-child { font-weight: 800; }
   .par img { height: 190px; }
   .ajuste { flex: 1 1 100%; }
   .ajuste.corto { flex: 0 1 auto; }
-  .tinta { display: grid; }
+  .tinta { display: grid; grid-template-columns: 1.35fr 1fr; }
+  .tinta span { padding: 0 8px; }
   .acciones .boton { flex: 1 1 100%; }
   body.con-archivos footer { padding-bottom: 96px; }
 }

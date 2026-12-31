@@ -292,5 +292,19 @@ const Fondo = (() => {
     x.putImageData(img, 0, 0);
     return c;
   }
-  return { analiza, aplica, reduce, aGris };
+  // ¿Trae color, aunque sea un logo chiquito? Un color vivo cuenta con poquito; uno pastel, si cubre
+  // algo más. El tono crema de un papel viejo o escaneado no cuenta.
+  function traeColor(c) {
+    const d = c.getContext("2d", { willReadFrequently: true }).getImageData(0, 0, c.width, c.height).data;
+    const total = c.width * c.height;
+    let vivo = 0, pastel = 0;
+    for (let k = 0; k < d.length; k += 4) {
+      const r = d[k], g = d[k + 1], b = d[k + 2];
+      const fuerza = Math.max(r, g, b) - Math.min(r, g, b);
+      if (fuerza > 42) { if (++vivo > Math.max(20, total * 0.00006)) return true; }
+      else if (fuerza > 18 && !(r >= g && g >= b) && ++pastel > total * 0.004) return true;
+    }
+    return false;
+  }
+  return { analiza, aplica, reduce, aGris, traeColor };
 })();
