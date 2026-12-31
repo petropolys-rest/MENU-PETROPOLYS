@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="es-MX">
+<head>
+<meta charset="utf-8">
+<title>Copiadora, Centro de Mérida</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Copias e impresiones en la Calle 70, Centro de Mérida. Cotiza, paga por transferencia y pasa a recoger.">
+<meta name="theme-color" content="#ffd000">
+<link rel="preload" href="letras/archivo.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+<a class="saltar" href="#pedido">Ir a cotizar</a>
+
+<header class="tope">
+  <p class="marca"><img src="logo-horizontal.svg" width="314" height="78" alt="Copiadora"></p>
+  <p class="abierto" id="abierto" hidden><i></i><span></span></p>
+</header>
+
+<main>
+  <section class="inicio">
+    <div class="inicio-texto">
+      <h1>Manda tu archivo y pasa por tus copias</h1>
+      <p class="baja">Cotiza y paga desde tu celular. Nosotros imprimimos y tú solo llegas a recoger.</p>
+    </div>
+    <div class="precios">
+      <dl>
+      <div><dt>Blanco y negro</dt><dd><sup>$</sup><b data-precio="negro">3</b></dd></div>
+      <div class="de-color"><dt>Color</dt><dd><sup>$</sup><b data-precio="color">4</b></dd></div>
+      </dl>
+      <p>por página, copia o impresión</p>
+    </div>
+  </section>
+
+  <section class="pedido" id="pedido" aria-label="Cotiza tu pedido">
+    <div class="copiadora">
+      <div class="pantalla" role="status" aria-live="polite">
+        <span id="panEstado">Lista para tu archivo</span>
+        <b id="panTotal">$0</b>
+      </div>
+      <div class="botones" aria-hidden="true"><i></i><i></i><i></i></div>
+      <div class="boca" aria-hidden="true"></div>
+    </div>
+
+    <div class="charola">
+      <div class="archivos" id="archivos"></div>
+
+      <div class="entrada" id="entrada">
+        <label class="hoja-nueva" for="elegir">
+          <svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 34V10M13 21 24 10l11 11M9 40h30"/></svg>
+          <strong id="entradaTitulo">Elige tu archivo</strong>
+          <span>PDF, fotos o Word. Puedes elegir varios.</span>
+        </label>
+        <input id="elegir" type="file" multiple accept=".pdf,.doc,.docx,.jpg,.jpeg,.png,.webp,.heic,.heif,application/pdf,image/*">
+        <p class="privado">Las páginas se cuentan en tu propio equipo. Tu archivo solo nos llega por WhatsApp.</p>
+      </div>
+      <p class="aviso" id="aviso" role="alert" hidden></p>
+
+      <div class="pagar" id="pagar" hidden>
+        <section class="paso">
+          <h2>Paga por transferencia</h2>
+          <div class="cuentas">
+            <p class="total"><span>Total</span><b id="total">$0</b></p>
+            <dl class="datos">
+              <div><dt>CLABE</dt><dd id="clabe"></dd></div>
+              <div><dt>Banco</dt><dd id="banco"></dd></div>
+              <div><dt>Concepto</dt><dd><b id="folio"></b><button type="button" class="copiar" data-copia="folio">Copiar</button></dd></div>
+            </dl>
+          </div>
+          <p class="nota">Pon el concepto tal cual: así encontramos tu pago. Guarda la captura.</p>
+        </section>
+
+        <section class="paso">
+          <h2>Mándalo por WhatsApp</h2>
+          <label class="campo" for="nombre">¿A nombre de quién lo entregamos?</label>
+          <input id="nombre" type="text" autocomplete="name" maxlength="40" placeholder="Tu nombre">
+          <ol class="envio">
+            <li id="guardar" hidden>Guarda tu archivo ya sin fondo. <span id="guardados"></span></li>
+            <li>Abre WhatsApp. El pedido ya va escrito, solo envíalo.</li>
+            <li>Toca el clip <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m20 11-8.6 8.6a5 5 0 0 1-7-7L13 4a3.4 3.4 0 0 1 4.8 4.8l-8.6 8.5a1.7 1.7 0 0 1-2.4-2.4L14.6 7.2"/></svg> y agrega <b id="adjuntos">tu archivo</b> y la captura de tu pago.</li>
+          </ol>
+          <a class="whats" id="whats" target="_blank" rel="noopener noreferrer" href="https://wa.me/">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M20.5 3.5a11.9 11.9 0 0 0-18.700 14L.2 23.800l6.500-1.700a12 12 0 0 0 17.100-10.900c0-2.900-1.200-5.600-3.300-7.700Zm-8.700 18.300a10 10 0 0 1-5.100-1.400l-.4-.2-3.900 1 1-3.800-.3-.4a10 10 0 1 1 8.700 4.800Zm5.500-7.500c-.3-.1-1.800-.9-2.100-1s-.5-.1-.7.2-.8 1-.9 1.200-.3.2-.6.1a8.200 8.200 0 0 1-4.100-3.600c-.3-.5.3-.5.900-1.600.1-.2 0-.4 0-.6l-1-2.300c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.6.1-.8.4-.3.3-1 1-1 2.400s1 2.800 1.200 3 2.100 3.200 5.100 4.500c1.900.8 2.600.9 3.500.8.6-.1 1.800-.7 2.100-1.400s.3-1.300.2-1.400-.2-.1-.5-.2Z"/></svg>
+            Abrir WhatsApp
+          </a>
+          <p class="pendiente" id="faltaWhats" hidden>Pendiente: falta el número. Por ahora WhatsApp te deja elegir a quién mandarlo.</p>
+          <p class="nota" id="cuando"></p>
+        </section>
+      </div>
+    </div>
+  </section>
+
+  <section class="ademas">
+    <h2>También en el local</h2>
+    <ul>
+      <li><b>Copias al momento</b><span>Trae tu papel y las sacamos ahí mismo.</span></li>
+      <li><b>Papelería</b><span>Lo que se te olvidó para la escuela o la oficina.</span></li>
+      <li class="aun-no"><b>Internet <em>Próximamente</em></b><span>Computadoras para tus trámites y tareas.</span></li>
+    </ul>
+  </section>
+
+  <section class="botanas" aria-label="Botanas y refrescos">
+    <p class="grande">BOTANAS</p>
+    <p class="cuadro">Galletas, dulces, papas y más</p>
+    <p class="grande blanca">REFRESCOS</p>
+  </section>
+
+  <section class="llegar">
+    <div>
+      <h2>Calle 70 #526-C</h2>
+      <p class="baja">Entre 67 y 69, Centro, Mérida.</p>
+      <div class="acciones">
+        <a class="boton" target="_blank" rel="noopener noreferrer" href="https://www.google.com/maps/dir/?api=1&destination=20.9637678,-89.6304926&destination_place_id=ChIJk1RGPdpzVo8Rf0jzKO8J_7U">Cómo llegar</a>
+        <a class="boton hueco" href="tel:+529993990675">999 399 0675</a>
+      </div>
+    </div>
+    <div>
+    <table class="horas">
+      <caption>Horario</caption>
+      <tbody>
+        <tr data-abierto="si"><th scope="row">Lunes a sábado</th><td>8 am a 6 pm</td></tr>
+        <tr data-abierto="no"><th scope="row">Noches y domingo</th><td>Solo pedidos por WhatsApp</td></tr>
+      </tbody>
+    </table>
+    <p class="fuera">Aunque el local esté cerrado, te entregamos tu pedido ahí mismo.</p>
+    </div>
+  </section>
+</main>
+
+<footer><p>Copiadora</p><p>Calle 70 #526-C, entre 67 y 69, Centro, Mérida</p></footer>
+
+<a class="barra" id="barra" href="#pagar" hidden><span id="barraQue"></span><b id="barraTotal"></b><i>Pagar</i></a>
+
+<script src="config.js"></script>
+<script src="fondo.js"></script>
+<script src="copiadora.js"></script>
+</body>
+</html>
