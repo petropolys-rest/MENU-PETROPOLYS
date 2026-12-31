@@ -236,6 +236,30 @@
     $("aviso").textContent = texto;
   }
 
+  /* ---------- Movimiento ---------- */
+  const quieto = matchMedia("(prefers-reduced-motion: reduce)");
+  // De la portada a la mesa de trabajo: la barra negra crece hasta su lugar, donde el navegador lo permite.
+  function transforma(cambio) {
+    if (!document.startViewTransition || quieto.matches || document.hidden) return cambio();
+    const t = document.startViewTransition(cambio);
+    for (const fin of [t.ready, t.finished]) fin.catch(() => {}); // si otra la interrumpe, el cambio igual se hizo
+  }
+  // El total sube o baja contando hasta la cantidad nueva.
+  function rueda(el, n) {
+    const de = el.valor ?? 0;
+    if (de === n) return void (el.textContent = pesos(n));
+    el.valor = n;
+    cancelAnimationFrame(el.paso);
+    if (quieto.matches || document.hidden) return void (el.textContent = pesos(n));
+    const t0 = performance.now();
+    const paso = (t) => {
+      const x = Math.min(1, Math.max(0, (t - t0) / 350));
+      el.textContent = pesos(Math.round(de + (n - de) * (1 - (1 - x) ** 4)));
+      if (x < 1) el.paso = requestAnimationFrame(paso);
+    };
+    paso(t0);
+  }
+
   /* ---------- Pintar ---------- */
   const alVer = new IntersectionObserver((vistas) => {
     for (const v of vistas) if (v.isIntersecting) { alVer.unobserve(v.target); v.target.dibuja?.(); }
@@ -247,19 +271,22 @@
     b.style.setProperty("--n", n);
     const lamina = crea("span", "lamina");
     const pie = crea("small");
+    const num = crea("span", "", `${n + 1}`);
+    const chip = crea("em");
+    pie.append(num, chip);
     b.append(lamina, pie);
-    const di = () => {
+    h.pinta = () => {
       b.setAttribute("aria-pressed", !h.fuera);
       b.setAttribute("aria-label", `Imprimir ${p.tipo === "fotos" ? "foto" : "página"} ${n + 1}`);
-      pie.textContent = h.cotiza ? "Se cotiza" : h.fuera ? "No va" : `${n + 1}`;
+      chip.className = h.cotiza || h.fuera ? "no" : vaAColor(p, h) ? "color" : "";
+      chip.textContent = h.cotiza ? "Se cotiza" : h.fuera ? "No va" : revisando ? "" : pesos(precio(p, h));
     };
-    di();
+    h.pinta();
     b.disabled = !!h.cotiza;
     b.addEventListener("click", () => {
       if (!h.fuera && van(p) === 1) return avisa("Deja al menos una página. Si ya no quieres el archivo, tócale Quitar.");
       avisa("");
       h.fuera = !h.fuera;
-      di();
       cuentas();
     });
     if (p.tipo === "fotos" || h.antes) {
@@ -368,7 +395,9 @@
       Object.assign(r, { type: "radio", name: `tinta${p.id}`, checked: p.color === color });
       r.addEventListener("change", () => { p.color = color; cuentas(); });
       p.radios[+color] = r;
-      l.append(r, crea("span", "", `${texto} ${pesos(precios[color ? "color" : "negro"])}`));
+      const cara = crea("span", "", texto);
+      cara.append(crea("small", "", pesos(precios[color ? "color" : "negro"])));
+      l.append(r, cara);
       grupo.append(l);
     });
     p.dice = crea("p", "dice");
@@ -383,7 +412,8 @@
     return el;
   }
 
-  function pinta() {
+  const pinta = () => (piezas.length > 0 === document.body.classList.contains("con-archivos") ? acomoda() : transforma(acomoda));
+  function acomoda() {
     for (const p of piezas) {
       if (p.el && !p.sucia) { p.el.classList.remove("nuevo"); continue; }
       const antes = p.el;
@@ -439,6 +469,7 @@
       total += $$;
       hojas += n * p.copias;
       pintaTinta(p);
+      p.hojas.forEach((h) => h.pinta?.());
       p.cuantas.textContent = !n ? "Se cotiza aparte" : p.tipo === "manual"
         ? cuantas(n, "página", "páginas")
         : p.tipo === "fotos"
@@ -448,10 +479,11 @@
             : cuantas(n, "página", "páginas");
       const cobro = p.juntas ? cuantas(van(p), "foto", "fotos") : cuantas(n, "página", "páginas");
       p.imp[0].textContent = !n ? "" : p.copias > 1 ? `${cobro} × ${p.copias} copias` : cobro;
-      p.imp[1].textContent = n ? pesos($$) : "Por cotizar";
+      if (n) rueda(p.imp[1], $$);
+      else p.imp[1].textContent = "Por cotizar";
     }
     $("panEstado").textContent = revisando ? "Revisando páginas…" : hojas ? cuantas(hojas, "página", "páginas") : "Lista para tu archivo";
-    $("panTotal").textContent = $("total").textContent = $("barraTotal").textContent = pesos(total);
+    for (const id of ["panTotal", "total", "barraTotal"]) rueda($(id), total);
     $("barraQue").textContent = cuantas(hojas, "página", "páginas");
     cobra = total > 0 && !revisando;
     $("pagar").hidden = !cobra;
