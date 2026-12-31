@@ -92,18 +92,9 @@ a { color: inherit; }
 .hoja:disabled { cursor: default; }
 .hoja:disabled .lamina { opacity: 0.55; }
 .hoja:disabled small { color: var(--rojo); }
-.fondo { display: flex; align-items: center; gap: 14px 24px; margin-top: 12px; padding: 16px; border-radius: 10px; background: #fff6cc; }
-.fondo.aparte { display: block; background: none; box-shadow: inset 0 0 0 2px var(--rojo); }
-.fondo h4 { margin: 0; font-size: 19px; font-weight: 800; line-height: 1.25; text-wrap: balance; }
-.fondo .chico { margin-top: 8px; font-size: 15px; }
-.fondo .chico a { font-weight: 700; text-underline-offset: 3px; }
-.fondo .boton { min-height: 48px; margin-top: 12px; padding: 0 18px; font-size: 16px; }
-.par { flex: none; display: flex; gap: 10px; }
-.par figure { width: 124px; margin: 0; text-align: center; font-size: 14px; font-weight: 600; }
-.par img { display: block; width: 100%; height: 150px; margin-bottom: 5px; object-fit: contain; background: #fff; box-shadow: 0 0 0 1px #0002; }
-.es-negro .par img { filter: grayscale(1); }
-#guardados { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
-#guardados .copiar { max-width: 100%; padding-block: 8px; overflow-wrap: anywhere; text-align: left; }
+.aparte { margin-top: 12px; padding: 16px; border-radius: 10px; box-shadow: inset 0 0 0 2px var(--rojo); }
+.aparte h4 { margin: 0; font-size: 19px; font-weight: 800; line-height: 1.25; text-wrap: balance; }
+.aparte .boton { min-height: 48px; margin-top: 12px; padding: 0 18px; font-size: 16px; }
 .ajustes { display: flex; flex-wrap: wrap; align-items: flex-start; gap: 16px 28px; margin-top: 18px; padding-top: 18px; border-top: 1.5px dashed #0004; }
 .ajuste > span, .campo { display: block; margin-bottom: 6px; font-size: 15px; font-weight: 700; }
 .tinta { display: inline-grid; grid-template-columns: 1fr 1fr; border-radius: 10px; box-shadow: inset 0 0 0 2px var(--negro); overflow: hidden; }
@@ -265,9 +256,6 @@ footer p:first-child { font-weight: 800; }
   .archivo { padding-inline: 16px; }
   .hojas { margin-inline: -16px; padding-inline: 16px; }
   .hoja { scroll-margin-left: 16px; }
-  .fondo { flex-direction: column; align-items: stretch; }
-  .par figure { flex: 1; }
-  .par img { height: 190px; }
   .ajuste { flex: 1 1 100%; }
   .ajuste.corto { flex: 0 1 auto; }
   .tinta { display: grid; grid-template-columns: 1.35fr 1fr; }

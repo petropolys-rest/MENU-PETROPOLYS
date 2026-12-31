@@ -100,7 +100,6 @@
   }
   const va = (h) => !h.fuera && !h.cotiza;
   const van = (p) => p.hojas.filter(va).length;
-  const sinFondo = (p) => p.hojas.some((h) => va(h) && h.plan);
   const paginas = (p) => (p.tipo === "manual" ? p.paginas : p.juntas ? Math.ceil(van(p) / 2) : van(p));
   // Color: h.color es true (trae color), false (no trae) o nada (no se pudo ver).
   // Cada página o foto con color se cobra a color y las demás no, salvo que el cliente escoja todo en blanco y negro.
@@ -157,7 +156,7 @@
     pinta();
   }
 
-  /* ---------- Fondo oscuro ---------- */
+  /* ---------- Revisar cada hoja: si trae color y si es casi toda oscura ---------- */
   let revisando = 0;
   const respira = () => new Promise((si) => setTimeout(si));
   const aUrl = (c) => new Promise((si) => c.toBlob((b) => si(URL.createObjectURL(b)), "image/jpeg", 0.88));
@@ -166,7 +165,7 @@
   async function dibuja(p, h, lado) {
     if (p.tipo === "fotos") {
       const foto = await createImageBitmap(h.archivo);
-      const c = Fondo.reduce(foto, lado);
+      const c = Hoja.reduce(foto, lado);
       foto.close();
       return c;
     }
@@ -186,16 +185,10 @@
       h.revisada = true;
       try {
         const c = await dibuja(p, h, 760);
-        h.color = Fondo.traeColor(c);
-        const plan = Fondo.analiza(c);
-        if (plan) {
+        h.color = Hoja.traeColor(c);
+        if (Hoja.casiTodaOscura(c)) {
           h.antes = await aUrl(c);
-          if (plan.cotiza) h.cotiza = true;
-          else {
-            h.plan = plan;
-            h.limpia = await aUrl(Fondo.aplica(c, plan));
-          }
-          p.sucia = true;
+          h.cotiza = p.sucia = true;
         }
       } catch { /* si no se puede abrir, se queda como hoja normal */ }
       await respira();
@@ -203,8 +196,6 @@
     }
   }
 
-  const base = (p) => (p.tipo === "fotos" && p.hojas.length > 1 ? "Fotos" : p.nombre.replace(/\.[^.]+$/, ""));
-  const nombreLimpio = (p) => `${base(p).replace(/[\\/:*?"<>|]/g, " ").trim()} sin fondo.pdf`;
   const lista = (p, cual) => cifras(p.hojas.flatMap((h, i) => (!h.fuera && h[cual] ? [i + 1] : [])));
   function pregunta(p, cual) {
     const que = p.tipo === "fotos" ? cuantas(p.hojas.filter((h) => h[cual]).length, "foto", "fotos") : `la página ${lista(p, cual)}`.replace(/^la página (.*[ ,].*)$/, "las páginas $1");
@@ -215,130 +206,23 @@
     a.href = `https://wa.me/${whatsapp ? `52${whatsapp}` : ""}?text=${encodeURIComponent(texto)}`;
     return a;
   }
-  function avisoFondo(p) {
-    const limpias = p.hojas.filter((h) => h.plan);
+  function avisoOscuras(p) {
     const aparte = p.hojas.filter((h) => h.cotiza);
+    if (!aparte.length) return [];
     const cosa = p.tipo === "fotos" ? "foto" : "página";
-    const partes = [];
-    if (limpias.length) {
-      const caja = crea("div", "fondo");
-      const par = crea("div", "par");
-      [["Como venía", "antes"], ["Como se imprime", "limpia"]].forEach(([texto, cual]) => {
-        const f = crea("figure");
-        const img = crea("img");
-        img.src = limpias[0][cual];
-        img.alt = "";
-        f.append(img, crea("figcaption", "", texto));
-        par.append(f);
-      });
-      const dice = crea("div");
-      p.precioFondo = crea("p");
-      const con = pregunta(p, "plan");
-      con.textContent = "Pregúntanos por WhatsApp";
-      const chico = crea("p", "chico", limpias.length > 1 ? "¿Las quieres con su fondo o no quedaron bien? " : "¿La quieres con su fondo o no quedó bien? ");
-      chico.append(con);
-      dice.append(crea("h4", "", limpias.length > 1 ? `Les quitamos el fondo oscuro a ${limpias.length} ${cosa}s` : "Le quitamos el fondo oscuro"), p.precioFondo, chico);
-      caja.append(par, dice);
-      partes.push(caja);
-    }
-    if (aparte.length) {
-      const caja = crea("div", "fondo aparte");
-      const varias = aparte.length > 1;
-      const a = pregunta(p, "cotiza");
-      a.className = "boton";
-      a.textContent = "Preguntar precio por WhatsApp";
-      caja.append(
-        crea("h4", "", varias ? `${aparte.length} ${cosa}s se cotizan aparte` : `Esta ${cosa} se cotiza aparte`),
-        crea("p", "", `${varias ? "Son casi todas oscuras y gastan" : "Es casi toda oscura y gasta"} mucha tinta. No ${varias ? "están" : "está"} en tu total.`),
-        a,
-      );
-      if (!varias && p.hojas.length > 1) caja.firstChild.textContent = `La ${cosa} ${lista(p, "cotiza")} se cotiza aparte`;
-      partes.push(caja);
-    }
-    return partes;
+    const varias = aparte.length > 1;
+    const caja = crea("div", "aparte");
+    const a = pregunta(p, "cotiza");
+    a.className = "boton";
+    a.textContent = "Preguntar precio por WhatsApp";
+    caja.append(
+      crea("h4", "", varias ? `${aparte.length} ${cosa}s se cotizan aparte` : p.hojas.length > 1 ? `La ${cosa} ${lista(p, "cotiza")} se cotiza aparte` : `Esta ${cosa} se cotiza aparte`),
+      crea("p", "", `${varias ? "Son casi todas oscuras y gastan" : "Es casi toda oscura y gasta"} mucha tinta. No ${varias ? "están" : "está"} en tu total.`),
+      a,
+    );
+    return [caja];
   }
 
-  // Arma un PDF con lo que se va a imprimir: las hojas normales intactas y las oscuras ya limpias.
-  let armador = null;
-  function abreArmador() {
-    armador ||= new Promise((si, no) => {
-      const s = crea("script");
-      s.src = "lib/pdf-lib.min.js";
-      s.onload = () => si(window.PDFLib);
-      s.onerror = () => { armador = null; s.remove(); no(new Error("pdf-lib")); };
-      document.head.append(s);
-    });
-    return armador;
-  }
-  async function arma(p, avance) {
-    const { PDFDocument } = await abreArmador();
-    const sale = await PDFDocument.create();
-    const hojas = p.hojas.filter(va);
-    const imagen = async (h) => {
-      let c = await dibuja(p, h, p.tipo === "fotos" ? 2400 : 2300);
-      if (h.plan) c = Fondo.aplica(c, h.plan);
-      if (!p.color) Fondo.aGris(c);
-      const b = await new Promise((si) => c.toBlob(si, "image/jpeg", 0.92));
-      return sale.embedJpg(await b.arrayBuffer());
-    };
-    const pon = (hoja, img, x, y, w, h) => {
-      const e = Math.min(w / img.width, h / img.height);
-      hoja.drawImage(img, { x: x + (w - img.width * e) / 2, y: y + (h - img.height * e) / 2, width: img.width * e, height: img.height * e });
-    };
-    let original = null;
-    if (p.tipo === "pdf") try { original = await PDFDocument.load(await p.doc.getData()); } catch { /* se dibuja todo */ }
-    let hoja = null;
-    for (const [i, h] of hojas.entries()) {
-      avance(i + 1, hojas.length);
-      await respira();
-      if (p.tipo === "pdf") {
-        const n = p.hojas.indexOf(h);
-        if (original && !h.plan) {
-          sale.addPage((await sale.copyPages(original, [n]))[0]);
-          continue;
-        }
-        const v = (await p.doc.getPage(n + 1)).getViewport({ scale: 1 });
-        const img = await imagen(h);
-        sale.addPage([v.width, v.height]).drawImage(img, { x: 0, y: 0, width: v.width, height: v.height });
-      } else {
-        const img = await imagen(h);
-        if (p.juntas) {
-          if (i % 2 === 0) hoja = sale.addPage([612, 792]);
-          pon(hoja, img, 36, i % 2 ? 36 : 408, 540, 348);
-        } else {
-          const ancha = img.width > img.height;
-          hoja = sale.addPage(ancha ? [792, 612] : [612, 792]);
-          pon(hoja, img, 24, 24, ancha ? 744 : 564, ancha ? 564 : 744);
-        }
-      }
-    }
-    return new Blob([await sale.save()], { type: "application/pdf" });
-  }
-  async function guarda(p, b) {
-    const clave = JSON.stringify([p.color, p.juntas, p.hojas.map(va)]);
-    const texto = b.textContent;
-    b.disabled = true;
-    try {
-      if (p.listo?.clave !== clave) p.listo = { clave, blob: await arma(p, (n, de) => (b.textContent = `Preparando ${n} de ${de}…`)) };
-      const filename = nombreLimpio(p);
-      const descargas = window.claude?.use ? await window.claude.use("downloads") : null;
-      if (descargas) await descargas.save({ filename, data: p.listo.blob });
-      else {
-        const a = crea("a");
-        a.href = URL.createObjectURL(p.listo.blob);
-        a.download = filename;
-        document.body.append(a);
-        a.click();
-        a.remove();
-        setTimeout(() => URL.revokeObjectURL(a.href), 60000);
-      }
-      b.textContent = "Guardar otra vez";
-    } catch {
-      b.textContent = p.listo ? "Toca otra vez para guardar" : texto;
-      if (!p.listo) avisa("No pudimos preparar tu archivo. Mándanos el original y dinos que lo quieres sin fondo.");
-    }
-    b.disabled = false;
-  }
   let serie = 0;
   function agrega(p) {
     piezas.push(Object.assign(p, { id: ++serie, hojas: p.hojas || [], quiere: null, copias: 1, juntas: false }));
@@ -367,7 +251,7 @@
     const di = () => {
       b.setAttribute("aria-pressed", !h.fuera);
       b.setAttribute("aria-label", `Imprimir ${p.tipo === "fotos" ? "foto" : "página"} ${n + 1}`);
-      pie.textContent = h.cotiza ? "Se cotiza" : h.fuera ? "No va" : h.plan ? `${n + 1}, sin fondo` : `${n + 1}`;
+      pie.textContent = h.cotiza ? "Se cotiza" : h.fuera ? "No va" : `${n + 1}`;
     };
     di();
     b.disabled = !!h.cotiza;
@@ -381,7 +265,7 @@
     if (p.tipo === "fotos" || h.antes) {
       const img = crea("img");
       img.alt = "";
-      img.src = h.limpia || h.antes || h.url;
+      img.src = h.antes || h.url;
       img.addEventListener("error", () => lamina.replaceChildren(crea("span", "", "Foto sin vista previa")));
       lamina.append(img);
     } else {
@@ -445,7 +329,7 @@
     quitar.type = "button";
     quitar.setAttribute("aria-label", `Quitar ${p.nombre}`);
     quitar.addEventListener("click", () => {
-      p.hojas.forEach((h) => [h.url, h.antes, h.limpia].forEach((u) => u && URL.revokeObjectURL(u)));
+      p.hojas.forEach((h) => [h.url, h.antes].forEach((u) => u && URL.revokeObjectURL(u)));
       p.doc?.destroy();
       piezas = piezas.filter((x) => x !== p);
       pinta();
@@ -459,7 +343,7 @@
       tira.append(...p.hojas.map((h, n) => hoja(p, h, n)));
       el.append(tira);
       if (p.hojas.length > 1) el.append(crea("p", "ayuda", "Toca las que no quieras imprimir."));
-      el.append(...avisoFondo(p));
+      el.append(...avisoOscuras(p));
     } else if (p.nota) el.append(crea("p", "nota", p.nota));
 
     if (p.tipo === "fotos" && p.hojas.length > 1) {
@@ -555,7 +439,6 @@
       total += $$;
       hojas += n * p.copias;
       pintaTinta(p);
-      if (p.precioFondo) p.precioFondo.textContent = `Se lee mejor y ${p.hojas.filter((h) => h.plan).length > 1 ? "cada una" : ""} te sale en ${[...new Set(p.hojas.filter((h) => h.plan).map((h) => pesos(precio(p, h))))].sort().join(" o ")}.`.replace("  ", " ");
       p.cuantas.textContent = !n ? "Se cotiza aparte" : p.tipo === "manual"
         ? cuantas(n, "página", "páginas")
         : p.tipo === "fotos"
@@ -572,23 +455,8 @@
     $("barraQue").textContent = cuantas(hojas, "página", "páginas");
     cobra = total > 0 && !revisando;
     $("pagar").hidden = !cobra;
-    // Lo que el cliente adjunta: si limpiamos hojas, manda el PDF que guardó y no el original.
-    const limpias = piezas.filter(sinFondo);
-    const sueltos = piezas.reduce((s, p) => s + (p.tipo === "fotos" && !sinFondo(p) ? van(p) : van(p) || p.tipo === "manual" ? 1 : 0), 0);
-    $("adjuntos").textContent = limpias.length
-      ? sueltos === 1 ? "el archivo que guardaste" : `tus ${sueltos} archivos, con ${limpias.length > 1 ? "los que guardaste" : "el que guardaste"} en vez del original,`
-      : sueltos === 1 ? "tu archivo" : `tus ${sueltos} archivos`;
-    $("guardar").hidden = !limpias.length;
-    $("guardados").replaceChildren(...limpias.map((p) => {
-      const clave = JSON.stringify([p.color, p.juntas, p.hojas.map(va)]);
-      if (p.boton?.clave !== clave) {
-        const b = crea("button", "copiar", `Guardar ${nombreLimpio(p)}`);
-        b.type = "button";
-        b.addEventListener("click", () => guarda(p, b));
-        p.boton = { clave, b };
-      }
-      return p.boton.b;
-    }));
+    const sueltos = piezas.reduce((s, p) => s + (p.tipo === "fotos" ? van(p) : van(p) || p.tipo === "manual" ? 1 : 0), 0);
+    $("adjuntos").textContent = sueltos === 1 ? "tu archivo" : `tus ${sueltos} archivos`;
     barra();
     mensaje(total);
   }
@@ -598,9 +466,9 @@
     const lineas = piezas.filter(paginas).map((p, i) => {
       const n = paginas(p);
       const partes = [cuantas(n, "página", "páginas"), tintaDe(p), cuantas(p.copias, "copia", "copias")];
-      if (p.tipo === "pdf" && !sinFondo(p) && van(p) < p.hojas.length) partes.splice(1, 0, `solo ${van(p) === 1 ? "la" : "las"} ${rango(p)}`);
+      if (p.tipo === "pdf" && van(p) < p.hojas.length) partes.splice(1, 0, `solo ${van(p) === 1 ? "la" : "las"} ${rango(p)}`);
       if (p.juntas) partes.splice(0, 1, `${cuantas(van(p), "foto", "fotos")}, dos por página (${cuantas(n, "hoja", "hojas")})`);
-      return `${i + 1}. ${sinFondo(p) ? `${nombreLimpio(p)} (imprimir completo)` : p.tipo === "fotos" && p.hojas.length > 1 ? "Fotos" : p.nombre}: ${partes.join(", ")} = ${pesos(importe(p))}`;
+      return `${i + 1}. ${p.tipo === "fotos" && p.hojas.length > 1 ? "Fotos" : p.nombre}: ${partes.join(", ")} = ${pesos(importe(p))}`;
     });
     const texto = [
       "Hola, hice un pedido de impresión en su página.",
