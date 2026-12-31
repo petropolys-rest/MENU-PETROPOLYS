@@ -108,9 +108,14 @@
   const vaAColor = (p, h) => p.color && h.color !== false;
   const precio = (p, h) => precios[vaAColor(p, h) ? "color" : "negro"];
   // En fotos se cobra cada una, aunque vayan dos en la misma hoja: gastan tinta de dos.
-  const importe = (p) => p.copias * (p.tipo === "manual"
-    ? p.paginas * precios[p.color ? "color" : "negro"]
-    : p.hojas.filter(va).reduce((s, h) => s + precio(p, h), 0));
+  // Copias: p.copias es para todas; h.dif, lo que una página lleva de más o de menos.
+  // Con dos fotos por hoja van en pareja, así que ahí todas llevan las mismas.
+  const veces = (p, h) => (p.juntas ? p.copias : Math.max(1, p.copias + (h.dif || 0)));
+  const parejo = (p) => p.hojas.filter(va).every((h) => veces(p, h) === p.copias);
+  const salen = (p) => (p.tipo === "manual" || p.juntas ? paginas(p) * p.copias : p.hojas.filter(va).reduce((s, h) => s + veces(p, h), 0));
+  const importe = (p) => (p.tipo === "manual"
+    ? p.copias * p.paginas * precios[p.color ? "color" : "negro"]
+    : p.hojas.filter(va).reduce((s, h) => s + precio(p, h) * veces(p, h), 0));
 
   async function recibe(lista) {
     const nuevos = [...lista];
@@ -275,11 +280,29 @@
     const chip = crea("em");
     pie.append(num, chip);
     b.append(lamina, pie);
+    const cosa = p.tipo === "fotos" ? "foto" : "página";
+    const caja = crea("div", "caja");
+    const pila = crea("div", "copias");
+    const [menos, cuantas1, mas] = [crea("button", "", "−"), crea("output"), crea("button", "", "+")];
+    menos.type = mas.type = "button";
+    menos.setAttribute("aria-label", `Menos copias de la ${cosa} ${n + 1}`);
+    mas.setAttribute("aria-label", `Más copias de la ${cosa} ${n + 1}`);
+    const suma = (k) => { h.dif = Math.min(999, Math.max(1, veces(p, h) + k)) - p.copias; cuentas(); };
+    menos.addEventListener("click", () => suma(-1));
+    mas.addEventListener("click", () => suma(1));
+    pila.append(menos, cuantas1, mas);
+    caja.append(b, pila);
     h.pinta = () => {
+      const v = veces(p, h);
+      pila.hidden = p.hojas.length === 1 || p.juntas;
+      pila.classList.toggle("no", !va(h));
+      pila.classList.toggle("propia", v !== p.copias);
+      cuantas1.textContent = v;
+      menos.disabled = v === 1;
       b.setAttribute("aria-pressed", !h.fuera);
       b.setAttribute("aria-label", `Imprimir ${p.tipo === "fotos" ? "foto" : "página"} ${n + 1}`);
       chip.className = h.cotiza || h.fuera ? "no" : vaAColor(p, h) ? "color" : "";
-      chip.textContent = h.cotiza ? "Se cotiza" : h.fuera ? "No va" : revisando ? "" : pesos(precio(p, h));
+      chip.textContent = h.cotiza ? "Se cotiza" : h.fuera ? "No va" : revisando ? "" : pesos(precio(p, h) * v);
     };
     h.pinta();
     b.disabled = !!h.cotiza;
@@ -314,7 +337,7 @@
       };
       alVer.observe(lamina);
     }
-    return b;
+    return caja;
   }
 
   function contador(etiqueta, id, valor, cambia) {
@@ -366,10 +389,10 @@
     el.append(tope);
 
     if (p.hojas.length) {
-      const tira = crea("div", "hojas");
+      const tira = crea("div", p.hojas.length > 1 ? "hojas" : "hojas una");
       tira.append(...p.hojas.map((h, n) => hoja(p, h, n)));
       el.append(tira);
-      if (p.hojas.length > 1) el.append(crea("p", "ayuda", "Toca las que no quieras imprimir."));
+      if (p.hojas.length > 1) el.append(crea("p", "ayuda", `Toca las que no quieras imprimir. Con + pides más copias de una sola ${p.tipo === "fotos" ? "foto" : "página"}.`));
       el.append(...avisoOscuras(p));
     } else if (p.nota) el.append(crea("p", "nota", p.nota));
 
@@ -403,7 +426,10 @@
     p.dice = crea("p", "dice");
     tinta.append(grupo, p.dice);
     if (p.tipo === "manual") ajustes.append(contador("Páginas", `paginas${p.id}`, p.paginas, (n) => (p.paginas = n)));
-    ajustes.append(tinta, contador("Copias", `copias${p.id}`, p.copias, (n) => (p.copias = n)));
+    ajustes.append(tinta, contador(p.hojas.length > 1 ? "Copias de todas" : "Copias", `copias${p.id}`, p.copias, (n) => {
+      p.copias = n;
+      p.hojas.forEach((h) => { h.dif = Math.max(1 - n, h.dif || 0); });
+    }));
     const imp = crea("p", "importe");
     p.imp = [crea("small"), crea("b")];
     imp.append(...p.imp);
@@ -467,7 +493,7 @@
       const n = paginas(p);
       const $$ = importe(p);
       total += $$;
-      hojas += n * p.copias;
+      hojas += salen(p);
       pintaTinta(p);
       p.hojas.forEach((h) => h.pinta?.());
       p.cuantas.textContent = !n ? "Se cotiza aparte" : p.tipo === "manual"
@@ -478,7 +504,7 @@
             ? `${n} de ${p.hojas.length} páginas`
             : cuantas(n, "página", "páginas");
       const cobro = p.juntas ? cuantas(van(p), "foto", "fotos") : cuantas(n, "página", "páginas");
-      p.imp[0].textContent = !n ? "" : p.copias > 1 ? `${cobro} × ${p.copias} copias` : cobro;
+      p.imp[0].textContent = !n ? "" : !parejo(p) ? `${salen(p)} impresiones` : p.copias > 1 ? `${cobro} × ${p.copias} copias` : cobro;
       if (n) rueda(p.imp[1], $$);
       else p.imp[1].textContent = "Por cotizar";
     }
@@ -493,11 +519,17 @@
     mensaje(total);
   }
 
+  // «2 copias» o «1 copia de cada una, excepto la página 3: 4 copias».
+  function copiasDe(p) {
+    if (parejo(p)) return cuantas(p.copias, "copia", "copias");
+    const otras = p.hojas.flatMap((h, i) => (va(h) && veces(p, h) !== p.copias ? [`${p.tipo === "fotos" ? h.nombre : `página ${i + 1}`}: ${cuantas(veces(p, h), "copia", "copias")}`] : []));
+    return `${cuantas(p.copias, "copia", "copias")} de cada una, excepto ${otras.join("; ")}`;
+  }
   function mensaje(total) {
     const nombre = $("nombre").value.trim();
     const lineas = piezas.filter(paginas).map((p, i) => {
       const n = paginas(p);
-      const partes = [cuantas(n, "página", "páginas"), tintaDe(p), cuantas(p.copias, "copia", "copias")];
+      const partes = [cuantas(n, "página", "páginas"), tintaDe(p), copiasDe(p)];
       if (p.tipo === "pdf" && van(p) < p.hojas.length) partes.splice(1, 0, `solo ${van(p) === 1 ? "la" : "las"} ${rango(p)}`);
       if (p.juntas) partes.splice(0, 1, `${cuantas(van(p), "foto", "fotos")}, dos por página (${cuantas(n, "hoja", "hojas")})`);
       return `${i + 1}. ${p.tipo === "fotos" && p.hojas.length > 1 ? "Fotos" : p.nombre}: ${partes.join(", ")} = ${pesos(importe(p))}`;
