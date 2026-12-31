@@ -54,7 +54,6 @@
   }
   dato("clabe", cuenta.clabe && cuenta.clabe.replace(/\D/g, "").replace(/(\d{3})(\d{3})(\d{11})(\d)/, "$1 $2 $3 $4"), true);
   dato("banco", cuenta.banco);
-  $("faltaWhats").hidden = !!whatsapp;
   const letras = "ACDEFHJKMNPRTUVWXY3479";
   const folio = Array.from(crypto.getRandomValues(new Uint8Array(4)), (n) => letras[n % letras.length]).join("");
   $("folio").textContent = folio;

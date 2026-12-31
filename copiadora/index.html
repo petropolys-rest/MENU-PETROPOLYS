@@ -80,11 +80,27 @@
             <li>Abre WhatsApp. El pedido ya va escrito, solo envíalo.</li>
             <li>Toca el clip <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m20 11-8.6 8.6a5 5 0 0 1-7-7L13 4a3.4 3.4 0 0 1 4.8 4.8l-8.6 8.5a1.7 1.7 0 0 1-2.4-2.4L14.6 7.2"/></svg> y agrega <b id="adjuntos">tu archivo</b> y la captura de tu pago.</li>
           </ol>
-          <a class="whats" id="whats" target="_blank" rel="noopener noreferrer" href="https://wa.me/">
+          <figure class="demo">
+            <figcaption>Así se manda en 10 segundos</figcaption>
+            <div class="tel" role="img" aria-label="Ejemplo: envías el mensaje que ya va escrito, tocas el clip para agregar tu archivo y luego la captura del pago. COPIADORA responde: ¡Recibido! Revisamos tu pago y lo imprimimos.">
+              <div class="tel-tope"><img src="favicon.svg" width="28" height="28" alt="">COPIADORA</div>
+              <div class="tel-chat"><div class="tel-pila">
+                <p class="globo g1">Hola, mando mi pedido · 4 hojas B/N · $12 · Concepto: D4NX</p>
+                <p class="globo g2"><svg viewBox="0 0 24 24"><path d="M6 2.5h8l5 5v14H6zM14 2.5v5h5"/></svg>archivo.pdf</p>
+                <p class="globo g3"><svg viewBox="0 0 24 24"><path d="M3.5 4.5h17v15h-17zM4 17l5-5 4 4 3-3 4 4"/><circle cx="15.5" cy="9" r="1.5"/></svg>comprobante.jpg</p>
+                <p class="globo g4">¡Recibido! Revisamos tu pago y lo imprimimos.</p>
+              </div></div>
+              <div class="tel-barra">
+                <div class="tel-campo"><span class="vacio">Mensaje</span><span class="escrito">Hola, mando mi pedido · 4 hojas B/N</span><svg viewBox="0 0 24 24"><path d="m20 11-8.6 8.6a5 5 0 0 1-7-7L13 4a3.4 3.4 0 0 1 4.8 4.8l-8.6 8.5a1.7 1.7 0 0 1-2.4-2.4L14.6 7.2"/></svg></div>
+                <div class="tel-enviar"><svg viewBox="0 0 24 24"><path d="M4 4.5 20.5 12 4 19.5 6.5 12zM6.5 12H13"/></svg></div>
+                <i class="dedo"><b></b></i>
+              </div>
+            </div>
+          </figure>
+          <a class="whats" id="whats" target="_blank" rel="noopener noreferrer" href="https://wa.me/529993990675?text=Hola%2C%20quiero%20hacer%20un%20pedido%20de%20impresi%C3%B3n.">
             <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M20.5 3.5a11.9 11.9 0 0 0-18.700 14L.2 23.800l6.500-1.700a12 12 0 0 0 17.100-10.900c0-2.900-1.200-5.600-3.300-7.700Zm-8.700 18.300a10 10 0 0 1-5.100-1.400l-.4-.2-3.900 1 1-3.800-.3-.4a10 10 0 1 1 8.700 4.800Zm5.500-7.500c-.3-.1-1.800-.9-2.100-1s-.5-.1-.7.2-.8 1-.9 1.200-.3.2-.6.1a8.200 8.200 0 0 1-4.100-3.600c-.3-.5.3-.5.900-1.600.1-.2 0-.4 0-.6l-1-2.300c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.6.1-.8.4-.3.3-1 1-1 2.400s1 2.800 1.200 3 2.100 3.200 5.100 4.500c1.900.8 2.600.9 3.500.8.6-.1 1.800-.7 2.100-1.400s.3-1.300.2-1.400-.2-.1-.5-.2Z"/></svg>
             Abrir WhatsApp
           </a>
-          <p class="pendiente" id="faltaWhats" hidden>Pendiente: falta el número. Por ahora WhatsApp te deja elegir a quién mandarlo.</p>
           <p class="nota" id="cuando"></p>
         </section>
       </div>
@@ -128,7 +144,7 @@
   </section>
 </main>
 
-<footer><p>Copiadora</p><p>Calle 70 #526-C, entre 67 y 69, Centro, Mérida</p></footer>
+<footer><p>Copiadora · Centro, Mérida</p></footer>
 
 <a class="barra" id="barra" href="#pagar" hidden><span id="barraQue"></span><b id="barraTotal"></b><i>Pagar</i></a>
 
