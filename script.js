@@ -610,7 +610,7 @@ lightbox.addEventListener("keydown", (event) => {
 
   document
     .querySelectorAll(
-      ".section-heading h2, .about-premium-copy h2, .products-copy h2, .order-online__head h2, .order-copy h2, .reviews-premium-head h2, .visit-copy h2, .gallery-invitation h3, .fresh-drinks-title h3, .parking-feature h3",
+      ".section-heading h2, .about-premium-copy h2, .products-copy h2, .order-copy h2, .reviews-premium-head h2, .visit-copy h2, .gallery-invitation h3, .fresh-drinks-title h3, .parking-feature h3",
     )
     .forEach((el) => {
       splitWords(el);
