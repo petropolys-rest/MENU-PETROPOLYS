@@ -226,5 +226,7 @@
     window.addEventListener("resize", mide); requestAnimationFrame(cuadro);
   }
   function carga() { if (window.scrollY > window.innerHeight * .4) return; var s = document.createElement("script"); s.src = "tres.min.js"; s.async = true; s.onload = arranca; document.body.appendChild(s); }
-  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", carga); else carga();
+  // si está la animación de entrada, la comida espera a que suba el telón
+  function empieza() { if (document.documentElement.classList.contains("con-intro")) window.addEventListener("petropolys:intro-fin", carga, { once: true }); else carga(); }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", empieza); else empieza();
 })();

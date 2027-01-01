@@ -35,6 +35,20 @@
       // Animaciones solo si el visitante no pidió movimiento reducido.
       if (!matchMedia("(prefers-reduced-motion: reduce)").matches)
         document.documentElement.classList.add("motion");
+      // Animación de entrada: solo la primera vez de cada visita.
+      (function (raiz) {
+        try {
+          if (sessionStorage.getItem("petropolys-intro")) return;
+        } catch (e) {
+          return;
+        }
+        if (!raiz.classList.contains("motion")) return;
+        raiz.classList.add("con-intro", "intro-espera");
+        // Seguro: pase lo que pase, a los 7 segundos la página queda libre.
+        setTimeout(function () {
+          raiz.classList.remove("con-intro", "intro-espera");
+        }, 7000);
+      })(document.documentElement);
     </script>
     <link
       as="image"
@@ -43,6 +57,7 @@
       type="image/webp"
     />
     <link href="styles.css?v=20261223" rel="stylesheet" />
+    <link href="intro.css?v=20270101b" rel="stylesheet" />
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
@@ -77,6 +92,21 @@
     <link href="assets/logo-oficial.webp" rel="icon" type="image/webp" />
   </head>
   <body>
+    <div aria-hidden="true" class="intro">
+      <div class="intro__centro">
+        <svg class="intro__p" viewBox="4 6 102 118" aria-hidden="true">
+          <g class="intro__aura"><path d="M11.8 12.9H69C86 12.9 99 29 99 48.5S86 84.4 69 84.4H38.4"/><path d="M14 13.1C23 14.6 29 20 29 30V103"/><path d="M29 103C26 111 20 116.2 11.8 116.4"/><path d="M29 103C32 111 38 116.2 46.6 116.4"/></g>
+          <g class="intro__trazo"><g class="intro__tubo-ancho"><path pathLength="1" style="--d:0.62s;--e:0s" d="M11.8 12.9H69C86 12.9 99 29 99 48.5S86 84.4 69 84.4H38.4"/><path pathLength="1" style="--d:0.42s;--e:0.1s" d="M14 13.1C23 14.6 29 20 29 30V103"/><path pathLength="1" style="--d:0.16s;--e:0.5s" d="M29 103C26 111 20 116.2 11.8 116.4"/><path pathLength="1" style="--d:0.16s;--e:0.5s" d="M29 103C32 111 38 116.2 46.6 116.4"/></g><g class="intro__tubo"><path pathLength="1" style="--d:0.62s;--e:0s" d="M11.8 12.9H69C86 12.9 99 29 99 48.5S86 84.4 69 84.4H38.4"/><path pathLength="1" style="--d:0.42s;--e:0.1s" d="M14 13.1C23 14.6 29 20 29 30V103"/><path pathLength="1" style="--d:0.16s;--e:0.5s" d="M29 103C26 111 20 116.2 11.8 116.4"/><path pathLength="1" style="--d:0.16s;--e:0.5s" d="M29 103C32 111 38 116.2 46.6 116.4"/></g><g class="intro__nucleo"><path pathLength="1" style="--d:0.62s;--e:0s" d="M11.8 12.9H69C86 12.9 99 29 99 48.5S86 84.4 69 84.4H38.4"/><path pathLength="1" style="--d:0.42s;--e:0.1s" d="M14 13.1C23 14.6 29 20 29 30V103"/><path pathLength="1" style="--d:0.16s;--e:0.5s" d="M29 103C26 111 20 116.2 11.8 116.4"/><path pathLength="1" style="--d:0.16s;--e:0.5s" d="M29 103C32 111 38 116.2 46.6 116.4"/></g></g>
+          <g class="intro__trazo intro__fino"><g class="intro__tubo-ancho"><path pathLength="1" style="--d:0.34s;--e:0.34s" d="M70 55.5C70 67 63 75.6 53.7 75.6S37.4 67 37.4 55.5H70Z"/><path pathLength="1" style="--d:0.24s;--e:0.52s" d="M50.6 50.4C54.5 43 43 40 48.6 33.4"/><path pathLength="1" style="--d:0.24s;--e:0.56s" d="M58.4 50.4C62.8 43 51.5 40 57.2 33.4"/><path pathLength="1" style="--d:0.26s;--e:0.44s" d="M71.8 26.8V39.5C71.8 45 74 47.6 77.2 47.6S82.7 45 82.7 39.5V26.8"/><path pathLength="1" style="--d:0.16s;--e:0.56s" d="M75.4 26.8V39"/><path pathLength="1" style="--d:0.16s;--e:0.56s" d="M79.1 26.8V39"/><path pathLength="1" style="--d:0.18s;--e:0.58s" d="M77 53.6V72.4"/></g><g class="intro__tubo"><path pathLength="1" style="--d:0.34s;--e:0.34s" d="M70 55.5C70 67 63 75.6 53.7 75.6S37.4 67 37.4 55.5H70Z"/><path pathLength="1" style="--d:0.24s;--e:0.52s" d="M50.6 50.4C54.5 43 43 40 48.6 33.4"/><path pathLength="1" style="--d:0.24s;--e:0.56s" d="M58.4 50.4C62.8 43 51.5 40 57.2 33.4"/><path pathLength="1" style="--d:0.26s;--e:0.44s" d="M71.8 26.8V39.5C71.8 45 74 47.6 77.2 47.6S82.7 45 82.7 39.5V26.8"/><path pathLength="1" style="--d:0.16s;--e:0.56s" d="M75.4 26.8V39"/><path pathLength="1" style="--d:0.16s;--e:0.56s" d="M79.1 26.8V39"/><path pathLength="1" style="--d:0.18s;--e:0.58s" d="M77 53.6V72.4"/></g><g class="intro__nucleo"><path pathLength="1" style="--d:0.34s;--e:0.34s" d="M70 55.5C70 67 63 75.6 53.7 75.6S37.4 67 37.4 55.5H70Z"/><path pathLength="1" style="--d:0.24s;--e:0.52s" d="M50.6 50.4C54.5 43 43 40 48.6 33.4"/><path pathLength="1" style="--d:0.24s;--e:0.56s" d="M58.4 50.4C62.8 43 51.5 40 57.2 33.4"/><path pathLength="1" style="--d:0.26s;--e:0.44s" d="M71.8 26.8V39.5C71.8 45 74 47.6 77.2 47.6S82.7 45 82.7 39.5V26.8"/><path pathLength="1" style="--d:0.16s;--e:0.56s" d="M75.4 26.8V39"/><path pathLength="1" style="--d:0.16s;--e:0.56s" d="M79.1 26.8V39"/><path pathLength="1" style="--d:0.18s;--e:0.58s" d="M77 53.6V72.4"/></g></g>
+          <g class="intro__chispas"><g transform="translate(11.8 12.9) scale(1)"><g class="intro__chispa" style="--e:0s"><circle r="7"/><path d="M0-11C.7-2.6 2.6-.7 11 0C2.6.7.7 2.6 0 11C-.7 2.6-2.6.7-11 0C-2.6-.7-.7-2.6 0-11Z"/></g></g><g transform="translate(38.4 84.4) scale(0.85)"><g class="intro__chispa" style="--e:0.5s"><circle r="7"/><path d="M0-11C.7-2.6 2.6-.7 11 0C2.6.7.7 2.6 0 11C-.7 2.6-2.6.7-11 0C-2.6-.7-.7-2.6 0-11Z"/></g></g><g transform="translate(11.8 116.4) scale(1)"><g class="intro__chispa" style="--e:0.58s"><circle r="7"/><path d="M0-11C.7-2.6 2.6-.7 11 0C2.6.7.7 2.6 0 11C-.7 2.6-2.6.7-11 0C-2.6-.7-.7-2.6 0-11Z"/></g></g><g transform="translate(46.6 116.4) scale(0.8)"><g class="intro__chispa" style="--e:0.63s"><circle r="7"/><path d="M0-11C.7-2.6 2.6-.7 11 0C2.6.7.7 2.6 0 11C-.7 2.6-2.6.7-11 0C-2.6-.7-.7-2.6 0-11Z"/></g></g></g>
+        </svg>
+        <div class="intro__logo">
+          <img alt="" height="760" src="assets/logo-intro.webp" width="760" /><span class="intro__brillo"></span>
+        </div>
+      </div>
+      <p class="intro__lugar">CENTRO · MÉRIDA</p>
+    </div>
+    <script src="intro.js?v=20270101"></script>
     <a class="skip-link" href="#inicio">Ir al contenido</a>
     <div aria-hidden="true" class="scroll-progress"></div>
     <header class="site-header">
@@ -2039,7 +2069,7 @@
         </footer>
       </div>
     </dialog>
-    <script src="comida.js?v=20261223"></script>
+    <script src="comida.js?v=20270101"></script>
     <script src="iman.js?v=20261223"></script>
     <script src="script.js?v=20261223"></script>
     <script src="pedido.js?v=20261223"></script>
