@@ -1,0 +1,73 @@
+/* =====================================================================
+   PEDIDOS EN COMPUTADORA: el acomodo de antes (categorías en botones y
+   platillos en tarjetas) con el color y la letra de ahora, y la bolsa a un lado.
+   ===================================================================== */
+.antes.order-online { --barra: 70px; padding-block: 100px 90px; background: radial-gradient(60% 46% at 100% 0%, #dfa65940, transparent 70%), radial-gradient(900px 700px at 8% 46%, #6b243073, transparent 72%), #320f16; }
+.antes .order-online__head { grid-template-columns: 1.1fr 0.9fr; gap: 60px; align-items: end; margin: 0; }
+.antes .order-online__head .eyebrow { display: block; margin-bottom: 20px; color: var(--terracota); }
+.antes .order-online__intro > p:first-child { max-width: 54ch; font-size: 15px; line-height: 1.85; }
+.antes .order-online__intro { padding-bottom: 8px; }
+
+/* Categorías */
+.antes .cm-buscar { display: none; }
+.antes .cm-barra { height: auto; margin: 46px -12px 0; padding: 12px; background: none; box-shadow: none; clip-path: none; border-bottom: 1px solid var(--linea); }
+/* Al pegarse arriba toma el color de la sección, de lado a lado. */
+.antes.barra-pegada .cm-barra { background: #320f16; box-shadow: 0 0 0 100vmax #320f16; clip-path: inset(0 -100vmax -1px); }
+.antes .cm-tabs { gap: 6px; }
+.antes .cm-tab { position: relative; z-index: 1; height: 44px; padding: 0 20px; border: 1px solid #f7efe433; border-radius: 999px; color: var(--ink); font-size: 14px; font-weight: 700; transition: color 0.3s, border-color 0.3s; }
+.antes .cm-tab:hover { border-color: #dfa659b3; color: var(--ink); }
+.antes .cm-tab[aria-selected="true"] { border-color: transparent; color: #2b0d12; }
+.antes .cm-tab:focus-visible { outline-offset: 2px; border-radius: 999px; }
+.antes .cm-tabs .cm-tabs__raya { top: 0; left: 0; z-index: 0; width: calc(var(--n, 0) * 1px); height: 44px; border: 0; border-radius: 999px; background: linear-gradient(#efc884, var(--cobre)); translate: var(--x) 0; scale: none; transform: none; }
+.motion .antes .cm-tabs__raya { transition: translate 0.5s var(--ease-out), width 0.5s var(--ease-out); }
+
+/* Platillos */
+.antes .cm-cuerpo { --calle: 44px; padding-top: 30px; }
+.antes .menu-panel { padding-top: 0; }
+.antes .menu-panel__note { border: 1px solid #dfa65952; background: #dfa6591f; color: #f5dcb2; }
+.antes .menu-panel__title { margin-bottom: 20px; color: var(--ink); font: 300 46px/1.05 var(--serif); letter-spacing: -0.04em; }
+.antes .dish-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.antes .dish { border-color: #f7efe424; background: linear-gradient(165deg, #4b1b23, #3d141b 70%); color: var(--ink); }
+.antes .dish.is-in-cart { border-color: var(--cobre); box-shadow: inset 0 0 0 1px #dfa65973; }
+.antes .dish__badge { background: var(--cobre); color: #2b0d12; }
+.antes .dish__tag { background: #dfa65929; color: #f3cf93; }
+.antes .dish h4 { font: 400 23px/1.2 var(--serif); letter-spacing: -0.018em; text-wrap: balance; }
+.antes .dish__desc { color: #e9dace; }
+.antes .dish__opts { color: var(--terracota); font-weight: 600; }
+.antes .dish__price { color: var(--ink); font: 350 27px/1 var(--serif); letter-spacing: -0.02em; }
+.antes .dish__add { background: #f7efe4; color: #2b0d12; }
+.antes .dish__add-icon { background: var(--cobre); color: #2b0d12; }
+.antes .dish__add.is-added { background: #1f5a44; color: #f7efe4; }
+.antes .dish__add.is-added .dish__add-icon { background: #6fdca4; }
+.antes .dish__add:focus-visible { outline: 3px solid var(--cobre); outline-offset: 2px; }
+@media (hover: hover) {
+  .antes .dish:hover { border-color: #dfa6598c; box-shadow: 0 24px 40px -24px #000c; }
+  .antes .dish.is-in-cart:hover { border-color: var(--cobre); box-shadow: inset 0 0 0 1px #dfa65973, 0 24px 40px -24px #000c; }
+  .antes .dish__add:hover { background: #fff; }
+}
+.antes .order-online__fine { color: #d8c5ba; }
+
+/* Debajo de la bolsa: ver el pedido sin mandarlo. */
+.bl-barra { flex-wrap: wrap; row-gap: 10px; padding-bottom: 12px; }
+.bl-ver { flex: 0 0 100%; min-height: 46px; padding: 0 18px; border: 1.5px solid #7a1c2459; border-radius: 16px; background: #fffdf9; color: var(--vino); font: 700 14.5px/1.15 var(--sans); cursor: pointer; transition: background 0.2s, border-color 0.2s, scale 0.15s; }
+.bl-ver:not(:disabled):hover { border-color: var(--vino); background: #fff; }
+.bl-ver:active { scale: 0.985; }
+.bl-ver:disabled { border-color: #7a1c2424; background: none; color: #56111780; cursor: default; scale: none; }
+/* En tableta parada solo cabe un botón: el de ver el pedido. Adentro está el de enviar. */
+@media (max-width: 999.98px) {
+  .bl-barra { flex-wrap: nowrap; }
+  .bl-pedir { display: none; }
+  .bl-ver { flex: none; width: 210px; min-height: 50px; border: 0; border-radius: 14px; background: linear-gradient(#8c2630, var(--vino) 45%, #6b171f); color: #fff6e6; font-size: 15px; }
+  .bl-ver:not(:disabled):hover { background: linear-gradient(#8c2630, var(--vino) 45%, #6b171f); filter: brightness(1.12); }
+}
+
+/* En pantallas grandes caben las tres tarjetas de antes y la bolsa. */
+@media (min-width: 1640px) {
+  .antes.order-online .shell { width: min(1760px, calc(100% - 120px)); }
+  .antes .dish-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+@media (max-width: 720px) {
+  .antes.order-online { padding-block: 56px 0; }
+  .antes .order-online__head { grid-template-columns: 1fr; gap: 20px; }
+  .antes .dish-grid { grid-template-columns: 1fr; }
+}

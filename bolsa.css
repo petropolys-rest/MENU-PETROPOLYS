@@ -1,0 +1,174 @@
+/* =====================================================================
+   La bolsa del pedido (en el lugar de la comanda).
+   El menú, las categorías, el buscador y la hoja de opciones siguen en pedido.css.
+   ===================================================================== */
+:is(.bl-lado, .bl-hoja) {
+  --vino: #7a1c24; --hondo: #561117; --oro: #c89b3c; --tinta: #241614; --suave: #5d4640; --raya: #7a1c2424;
+  --papel: linear-gradient(165deg, #fffdf9, #fbf4e9 55%, #f6ead6);
+  --titulo: "Fraunces Carta", "Fraunces", Georgia, serif;
+}
+
+/* ---------- La bolsa, a un lado del menú ---------- */
+@media (min-width: 1000px) {
+  .order-online.antes .cm-cuerpo { --ancho-comanda: clamp(372px, 33vw, 470px); }
+}
+.bl-lado { position: sticky; top: calc(var(--fijo) + 20px); z-index: 2; display: flex; flex-direction: column; height: min(700px, calc(100svh - var(--fijo) - 44px)); min-height: 380px; }
+/* El resplandor llega justo hasta la calle: no toca los precios del menú. */
+.bl-lado::before { content: ""; position: absolute; inset: -30px -38px -20px; z-index: -1; background: radial-gradient(closest-side, #a13a43 0%, #94303ae6 40%, #7a1c248c 70%, #7a1c2400 100%); pointer-events: none; }
+.bl-escena { position: relative; flex: 1; min-height: 0; container-type: size; }
+.bl-bolsa { --lado: min(117cqw, 112cqh); position: absolute; left: calc(50% - var(--lado) / 2); bottom: calc(var(--lado) * -0.07); width: var(--lado); aspect-ratio: 1100 / 1056; padding: 0; border: 0; background: none; cursor: pointer; visibility: hidden; -webkit-tap-highlight-color: transparent; }
+.is-lista .bl-bolsa { visibility: visible; }
+.bl-lado:not(.is-con) .bl-bolsa { cursor: default; }
+.bl-bolsa :is(.bl-capa, .bl-contenido, .bl-chispas, .bl-pieza), .bl-asa img { position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; }
+.bl-capa, .bl-pieza { transform-origin: 50% 86.5%; }
+.bl-capa { will-change: transform; }
+.bl-sombra { z-index: 1; will-change: auto; }
+.bl-atras { z-index: 10; }      /* capa 1: pared de adentro y asa de atrás */
+.bl-contenido { z-index: 20; }  /* capa 2: lo que va adentro */
+.bl-frente { z-index: 30; }     /* capa 3: el frente de la bolsa */
+.bl-asa { z-index: 31; }        /*         y el asa de adelante */
+.bl-chispas { z-index: 40; }
+.bl-bolsa > * { pointer-events: none; }
+.bl-vuela { position: absolute; transform: translate(-50%, -50%); }
+.is-volando .bl-vuela { will-change: transform, opacity; }
+.bl-vuela :is(img, canvas) { display: block; width: 100%; height: auto; aspect-ratio: 1; }
+.bl-estela { opacity: 0; }
+.bl-rafaga { position: absolute; top: 24%; width: 0; height: 0; }
+.bl-rafaga b { position: absolute; left: 0; top: 0; }
+.bl-rafaga i { --l: calc(var(--lado) * 0.048); position: absolute; left: -1.5px; bottom: calc(var(--l) * 1.25); width: 3px; height: var(--l); border-radius: 3px; background: linear-gradient(#fff, #f0cf7c); transform-origin: 50% 100%; will-change: transform, opacity; }
+.bl-rafaga b:nth-child(2n) i { --l: calc(var(--lado) * 0.06); background: linear-gradient(#ffeebc, var(--oro)); }
+
+/* La barra: cuántos van, cuánto suma y el botón. */
+.bl-barra { position: relative; flex: none; display: flex; align-items: center; gap: 12px; margin-top: 8px; padding: 11px 12px 11px 14px; border-radius: 22px; color: var(--tinta); background: var(--papel); box-shadow: inset 0 0 0 1px #ffffff99, inset 0 1px 0 #fff, 0 20px 40px -18px #000a; }
+.bl-anillo { position: relative; flex: none; display: grid; place-items: center; width: 50px; height: 50px; }
+.bl-anillo svg { position: absolute; inset: 0; transform: rotate(-90deg); }
+.bl-anillo circle { fill: none; stroke: #7a1c2424; stroke-width: 5; }
+.bl-anillo .bl-avance { stroke: var(--oro); stroke-linecap: round; stroke-dasharray: 100 200; stroke-dashoffset: 100; opacity: 0; }
+.motion .bl-avance { transition: stroke-dashoffset 0.6s cubic-bezier(0.2, 0.8, 0.25, 1), opacity 0.2s; }
+.is-con .bl-avance { opacity: 1; }
+.bl-anillo b { font: 600 21px/1 var(--titulo); font-variant-numeric: lining-nums tabular-nums; color: var(--vino); }
+.bl-suma { flex: 1; min-width: 0; display: grid; gap: 4px; font: 500 13.5px/1.1 var(--sans); color: var(--suave); }
+.bl-suma strong { font: 600 27px/1 var(--titulo); font-variant-numeric: lining-nums tabular-nums; color: var(--vino); white-space: nowrap; }
+/* Los números que ruedan: centrados en su columna, para que el 1 no deje hueco. */
+.bl-suma .odo__d { margin-inline: -0.045em; }
+.bl-suma .odo__d i { text-align: center; }
+.bl-pedir, .bl-enviar {
+  flex: none; display: inline-flex; align-items: center; justify-content: center; gap: 9px; min-height: 50px; padding: 0 18px; border: 0; border-radius: 16px; text-decoration: none; white-space: nowrap; cursor: pointer;
+  background: linear-gradient(#8c2630, var(--vino) 45%, #6b171f); color: #fff6e6; font: 700 14.5px/1.15 var(--sans);
+  box-shadow: inset 0 1px 0 #ffdcbe59, inset 0 0 0 1px #c89b3c59, 0 10px 20px -8px #561117bf; transition: scale 0.15s, filter 0.2s, background 0.2s, color 0.2s;
+}
+.bl-pedir:active, .bl-enviar:active { scale: 0.97; }
+.bl-pedir:disabled { background: #7a1c241a; color: #561117b3; box-shadow: none; cursor: default; scale: none; }
+:is(.bl-lado, .bl-hoja) :focus-visible { outline: 2.5px solid var(--oro); outline-offset: 2px; }
+.bl-bolsa:focus-visible { border-radius: 40px; outline-offset: -18px; }
+
+/* ---------- "Tu pedido": revisar y enviar ---------- */
+.bl-hoja { width: min(520px, calc(100% - 32px)); max-width: none; max-height: min(820px, calc(100dvh - 40px)); margin: auto; padding: 0; border: 0; border-radius: 28px; overflow: hidden; color: var(--tinta); background: var(--papel); box-shadow: 0 40px 100px -20px #000c; }
+.bl-hoja::backdrop { background: #1e080ab8; }
+.bl-hoja__caja { display: flex; flex-direction: column; max-height: inherit; }
+.bl-hoja__cabeza { position: relative; flex: none; padding: 24px 70px 16px 26px; }
+.bl-hoja h2 { margin: 0; font: 600 32px/1.05 var(--titulo); letter-spacing: -0.015em; color: var(--vino); }
+.bl-hoja p { margin: 0; }
+.bl-hoja__cabeza p { margin-top: 6px; font-size: 14px; line-height: 1.45; color: var(--suave); }
+.bl-cerrar { position: absolute; right: 16px; top: 16px; width: 44px; height: 44px; border: 0; border-radius: 50%; background: #7a1c2414; color: var(--vino); font-size: 26px; line-height: 1; cursor: pointer; }
+.bl-hoja__cuerpo { flex: 1; min-height: 0; overflow: hidden auto; overscroll-behavior: contain; padding: 0 26px 18px; }
+.bl-hoja ul { margin: 0; padding: 0; list-style: none; }
+.bl-renglon { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 8px 14px; align-items: baseline; padding: 15px 0; border-top: 1px solid var(--raya); }
+.bl-renglon__que strong { display: block; font: 600 16px/1.3 var(--sans); }
+.bl-renglon__que span { display: block; margin-top: 2px; font-size: 14px; line-height: 1.4; color: var(--suave); }
+.bl-renglon__importe { font: 600 19px/1 var(--titulo); font-variant-numeric: lining-nums tabular-nums; color: var(--vino); }
+.bl-renglon__pie { grid-column: 1 / -1; display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.bl-pasos { display: inline-flex; align-items: center; height: 38px; border-radius: 99px; background: var(--vino); color: #fff6e6; }
+.bl-pasos button { position: relative; width: 40px; height: 100%; padding: 0; border: 0; background: none; color: #f0d08a; font: 500 19px/1 var(--sans); cursor: pointer; touch-action: manipulation; }
+.bl-pasos button::after { content: ""; position: absolute; inset: -4px 0; }
+.bl-pasos b { min-width: 22px; text-align: center; font: 700 15px/1 var(--sans); font-variant-numeric: lining-nums tabular-nums; }
+.bl-chip { height: 38px; padding: 0 14px; border: 1px solid #7a1c2452; border-radius: 99px; background: #fffdf9; color: var(--hondo); font: 600 13.5px/1 var(--sans); white-space: nowrap; cursor: pointer; }
+.bl-chip[aria-pressed="true"] { border-color: transparent; background: var(--oro); color: var(--tinta); }
+.bl-renglon input, .bl-datos :is(input, select, textarea) { width: 100%; min-height: 46px; padding: 10px 14px; border: 1px solid #7a1c2447; border-radius: 13px; background: #fffdf9; color: var(--tinta); font: 500 16px/1.4 var(--sans); }
+.bl-renglon input { grid-column: 1 / -1; }
+.bl-vaciar { margin: 2px 0 18px; padding: 8px 0; border: 0; background: none; color: var(--suave); font: 600 14px/1.3 var(--sans); text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+.bl-datos { display: grid; gap: 12px; padding-top: 18px; border-top: 1px solid #c89b3cb3; }
+.bl-datos .field { display: grid; gap: 6px; margin: 0; font: 600 14px/1.4 var(--sans); color: var(--tinta); }
+.bl-datos .field span { color: inherit; font-size: inherit; }
+.bl-datos .field small { font-size: 13px; font-weight: 500; color: var(--suave); }
+.bl-datos .field.is-invalid input { border-color: #c62c2c; box-shadow: 0 0 0 3px #c62c2c2e; }
+.bl-datos summary { padding: 6px 0; font: 600 14px/1.4 var(--sans); color: var(--vino); cursor: pointer; }
+.bl-datos details .field { margin-top: 10px; }
+.bl-listo { margin-top: 18px; padding: 14px 16px; border-radius: 16px; background: #c89b3c2e; font-size: 14.5px; line-height: 1.45; }
+.bl-listo strong { display: block; font-size: 15.5px; }
+.bl-listo[hidden] { display: none; }
+.bl-hoja__pie { flex: none; display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: 10px 18px; padding: 16px 26px calc(16px + env(safe-area-inset-bottom, 0px)); border-top: 1px solid var(--raya); }
+.bl-hoja__pie .bl-suma strong { font-size: 32px; }
+.bl-enviar { min-height: 56px; font-size: 15px; }
+.bl-enviar svg { width: 22px; fill: none; stroke: #ecc981; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.bl-hoja__pie > p { grid-column: 1 / -1; font-size: 13px; line-height: 1.4; text-align: center; color: var(--suave); }
+.bl-seguir { grid-column: 1 / -1; justify-self: center; padding: 6px 10px; border: 0; background: none; color: var(--vino); font: 600 14px/1.3 var(--sans); text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+.bl-hoja.is-vacia :is(.bl-vaciar, .bl-datos) { display: none; }
+
+@media (hover: hover) {
+  .bl-pedir:not(:disabled):hover, .bl-enviar:hover { filter: brightness(1.12); }
+}
+.motion .bl-hoja[open] { animation: bl-sube 0.34s var(--ease-out); }
+.motion .bl-hoja.is-closing { animation: bl-baja 0.26s ease-in forwards; }
+@keyframes bl-sube { from { opacity: 0; translate: 0 40px; } }
+@keyframes bl-baja { to { opacity: 0; translate: 0 40px; } }
+
+/* ---------- Ventana bajita en computadora ---------- */
+@media (min-width: 1000px) and (max-height: 760px) {
+  .bl-anillo { width: 44px; height: 44px; }
+  .bl-pedir { min-height: 46px; }
+  .bl-barra { margin-top: 2px; padding-block: 8px; }
+  .bl-suma strong { font-size: 24px; }
+}
+@media (min-width: 1000px) and (max-width: 1240px) {
+  .bl-barra { gap: 10px; }
+  .bl-pedir { padding: 0 13px; font-size: 13.5px; }
+}
+
+/* ---------- Celular: el menú arriba y la bolsa anclada abajo ----------
+   --bolsa es el ancho que toma al recibir algo; en reposo va al 56 % (ver bolsa.js). */
+@media (max-width: 999.98px) {
+  .order-online.antes { --muelle: 108px; --bolsa: 214px; }
+  .cm-cuerpo:has(.bl-lado) { display: block; }
+  .order-online.antes { padding-bottom: 0; overflow: clip; }
+  .bl-lado { top: auto; bottom: 0; z-index: 5; display: block; height: calc(var(--muelle) + env(safe-area-inset-bottom, 0px)); min-height: 0; margin: 14px calc(50% - 50vw) 0; pointer-events: none; }
+  .bl-lado::before { inset: -26px 0 0; background: linear-gradient(#320f1600, #320f16c7 44px, #320f16 88px); }
+  .bl-lado:not(.is-con)::before { translate: 0 34px; }
+  .bl-lado::after { content: ""; position: absolute; inset: -150px 0 0; z-index: -1; background: radial-gradient(60% 62% at 50% 80%, #8f2c35 0%, #7a1c24d9 42%, #7a1c2400 100%); opacity: 0; }
+  .bl-lado.is-grande::after { opacity: 1; }
+  .motion .bl-lado::before, .motion .bl-lado::after { transition: opacity 0.35s, translate 0.4s var(--ease-out); }
+  .bl-escena { position: absolute; inset: 0 0 env(safe-area-inset-bottom, 0px); z-index: 2; container-type: normal; }
+  .bl-bolsa { --lado: var(--bolsa); bottom: calc(var(--lado) * -0.05); transform-origin: 50% 90%; pointer-events: auto; will-change: transform; }
+  .bl-barra { position: absolute; inset: auto 12px calc(10px + env(safe-area-inset-bottom, 0px)); z-index: 1; height: 64px; justify-content: space-between; margin: 0; padding: 7px 8px 7px 16px; border-radius: 20px; pointer-events: auto; }
+  .bl-lado:not(.is-con) .bl-barra { opacity: 0; translate: 0 90px; visibility: hidden; pointer-events: none; }
+  .motion .bl-barra { transition: opacity 0.25s, translate 0.5s var(--ease-out), visibility 0.25s; }
+  .bl-anillo { display: none; }
+  .bl-suma { flex: none; width: calc(50% - 76px); gap: 4px; font-size: 13.5px; white-space: nowrap; }
+  .bl-suma strong { font-size: 23px; }
+  .bl-pedir { flex: none; width: calc(50% - 70px); min-height: 50px; padding: 0 6px; border-radius: 14px; font-size: 14px; line-height: 1.2; white-space: normal; }
+  .bl-hoja { width: 100%; max-height: 92dvh; margin: auto 0 0; border-radius: 28px 28px 0 0; }
+  .bl-hoja__cabeza { padding: 22px 68px 14px 20px; }
+  .bl-hoja__cuerpo { padding-inline: 20px; }
+  .bl-hoja__pie { padding-inline: 20px; gap: 9px 14px; }
+  .bl-hoja .bl-hoja__pie .bl-suma { width: auto; }
+  .bl-enviar { padding: 0 10px; }
+  .comanda-a-la-vista .cart-fab { visibility: hidden; }
+}
+@media (min-width: 600px) and (max-width: 999.98px) {
+  .order-online.antes { --bolsa: 250px; }
+  .bl-barra { inset-inline: max(12px, calc(50% - 320px)); }
+  .bl-pedir { width: 210px; white-space: nowrap; font-size: 15px; }
+}
+@media (max-width: 380px) {
+  .order-online.antes { --bolsa: 196px; }
+  .bl-pedir { font-size: 13px; }
+  .bl-suma { font-size: 12.5px; }
+  .bl-suma strong { font-size: 21px; }
+}
+@media (max-width: 350px) {
+  .order-online.antes { --bolsa: 180px; }
+  .bl-pedir { width: calc(50% - 54px); padding: 0 3px; font-size: 12.5px; }
+}
+@media (max-width: 999.98px) and (max-height: 560px) { .order-online.antes { --bolsa: 170px; } }
+/* Teléfonos viejos sin unidades de contenedor ni :has(). */
+@supports not (width: 1cqw) { @media (min-width: 1000px) { .bl-bolsa { --lado: min(39vw, 66vh); } } }

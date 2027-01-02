@@ -112,3 +112,14 @@ Nosotros incluye las cuatro fotos del interior compartidas el 5 de octubre, con 
 ## Al cambiar estilos o scripts
 
 - En `index.html`, `styles.css` y los `.js` llevan `?v=AAAAMMDD`. Al modificar cualquiera, cambia ese número para que los visitantes no se queden con la versión guardada en su navegador.
+
+## Pedidos en línea: qué archivo es cuál
+
+La página principal muestra una versión distinta de "Arma tu pedido" según la pantalla. `pedido.js` decide cuál sale.
+
+- `menu.js`: la carta (categorías, platillos, precios y opciones). Es la misma para las dos versiones; los precios se cambian solo aquí.
+- Celular, también de lado: `pedido-celular.js`, `movil.js`, `movil.css` y `orden.css`.
+- Computadora y tableta: `pedido-compu.js`, `pedido-compu.css`, `bolsa.js`, `bolsa.css` y `gsap.min.js`. La bolsa está en `assets/bolsa/`.
+- `assets/iconos/`: los dibujos de comida que usan las dos.
+
+Si se cambia uno de estos archivos, hay que subir el número `?v=` en `index.html` y en `pedido.js` para que los visitantes reciban el cambio.
